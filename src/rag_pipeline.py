@@ -21,34 +21,78 @@ def render(items,evidence,route,choices):
         a,b=items
         shared=set(a["danos"]) & set(b["danos"])
         both=", ".join(NODES[i]["nome"] for i in sorted(shared))
-        intro=f"Comparação de {a['nome']} e {b['nome']}. "
+        intro=f"**Comparação:** {a['nome']} vs. {b['nome']}. "
         intro+="Tipos de dano em comum: "+both+"." if shared else "Não há tipos de dano em comum nas duas fichas."
+    elif route.itens and (route.verificar or route.estilo or route.dano):
+        item=items[0]
+        pick=choices[0]
+        refs={row["n"]["id"]:code for code,row in evidence.items()
+              if row["rel"]=="REQUER_ATRIBUTO" and row["e"]["id"]==item["id"]}
+        req=requirement_text(item,route.atributos,refs)
+        verdict="Não atende ao mínimo." if item["abaixo"] else "Mínimos atendidos."
+        lines=[f"**Explicação detalhada — {item['nome']}**"]
+        if route.verificar:
+            lines.append(f"1. **Checagem de atributos:** {req} — **{verdict}**")
+        step=2 if route.verificar else 1
+        for key in dict.fromkeys(pick.citacoes):
+            row=evidence[key]
+            n,p=row["n"],row["props"]
+            if row["rel"]=="REQUER_ATRIBUTO" and key in refs.values():
+                continue
+            if row["rel"]=="ADEQUADO_A":
+                lines.append(
+                    f"{step}. **Regra de estilo (Curadoria — {n['nome']}):** "
+                    f"critério aplicado pela equipe: *{p['criterio']}* "
+                    f"Aplicação nesta arma: {p['justificativa']} `[{key}]`"
+                )
+            elif row["rel"]=="CAUSA_DANO":
+                lines.append(
+                    f"{step}. **Regra de dano (Fato do jogo — {n['nome']}):** "
+                    f"presente na forma `{p['forma']}`. {p['condicao']} `[{key}]`"
+                )
+            else:
+                lines.append(f"{step}. {phrase(row)} `[{key}]`")
+            step+=1
+        extras_dano=[NODES[d]["nome"] for d in item["danos"] if d!=route.dano]
+        extras_estilo=[NODES[s]["nome"] for s in item["estilos"] if s!=route.estilo]
+        extras=[]
+        if extras_dano:
+            extras.append("outros danos: "+", ".join(extras_dano))
+        if extras_estilo:
+            extras.append("outros estilos: "+", ".join(extras_estilo))
+        if extras:
+            lines.append(f"**Além dos filtros pedidos, a ficha também possui:** {'; '.join(extras)}.")
+        return "\n\n".join(lines)
     elif route.itens:
-        intro=f"Ficha de {items[0]['nome']}."
+        intro=f"**Ficha de {items[0]['nome']}:**"
     else:
         filters=" e ".join(NODES[x]["nome"] for x in (route.estilo,route.dano) if x)
-        intro=("Encontrei um item" if len(items)==1 else f"Encontrei {len(items)} itens")
-        intro+=(" para "+filters if filters else "")+(" com os mínimos atendidos." if route.verificar else ".")
+        intro=("Encontrei **1 item**" if len(items)==1 else f"Encontrei **{len(items)} itens**")
+        intro+=(" para **"+filters+"**" if filters else "")+(" com os mínimos atendidos." if route.verificar else ".")
         if not route.verificar:
-            intro+=" Não verifiquei atributos do personagem."
+            intro+=" *(Atributos do personagem não verificados.)*"
     segments=[intro]
-    prefixes={"destaque":"Destaque","alternativa":"Outra opção","detalhe":"Na ficha"}
+    prefixes={"destaque":"Destaque","alternativa":"Outra opção","detalhe":"Detalhes"}
     for pick in choices:
         item=by_id[pick.item]
-        prefix="Ficha" if route.itens else prefixes[pick.abertura]
         refs={row["n"]["id"]:code for code,row in evidence.items()
               if row["rel"]=="REQUER_ATRIBUTO" and row["e"]["id"]==pick.item}
         req=requirement_text(item,route.atributos,refs)
         verdict=""
         if route.verificar:
-            verdict=" Não atende ao mínimo." if item["abaixo"] else " Mínimos atendidos."
-        lines=[f"{prefix}: {item['nome']} • {req}.{verdict}"]
+            verdict=" — **Não atende ao mínimo.**" if item["abaixo"] else " — **Mínimos atendidos.**"
+        header=f"**{item['nome']}**" if route.itens else f"**{prefixes[pick.abertura]} — {item['nome']}**"
+        lines=[f"{header}{verdict}", f"- **Requisitos:** {req}"]
         for key in dict.fromkeys(pick.citacoes):
-            lines.append(f"{phrase(evidence[key])} [{key}]")
-        segments.append("  \n".join(lines))
+            if evidence[key]["rel"]=="REQUER_ATRIBUTO" and key in refs.values():
+                continue
+            texto=phrase(evidence[key])
+            rotulo,corpo=texto.split(": ",1)
+            lines.append(f"- **{rotulo}:** {corpo} `[{key}]`")
+        segments.append("\n".join(lines))
     rest=[it["nome"] for it in items if it["id"] not in {c.item for c in choices}]
     if rest:
-        segments.append("Também atendem aos filtros: "+", ".join(rest)+".")
+        segments.append("**Também atendem aos filtros:** "+", ".join(rest)+".")
     return "\n\n".join(segments)
 
 def pack(evidence,route):
@@ -92,33 +136,52 @@ def from_priorities(priorities,options):
             picks[item]=Choice(**option,abertura="alternativa" if picks else "destaque")
     return Plan(sugestoes=list(picks.values()))
 
+DEBUG_LOGS = True
+
+def _log(etapa, detalhe):
+    if DEBUG_LOGS:
+        print(f"[{etapa}] {detalhe}", flush=True)
+
+
 def answer(text, profile=None, preference=None, previous=None, *, llm):
     out={"pergunta":text,"backend":"memgraph","intencao":"FORA_DE_ESCOPO","status":"fora_de_escopo",
          "itens":[],"evidencias":{},"consulta":"","parametros":{},"contexto":"",
          "rota":{},"geracao":"sem síntese","resposta":"","api_ok":False,"modelos":{}}
     def stop(status,msg):
+        _log("PARADA", f"status={status} | msg={msg}")
         out.update(status=status,resposta=msg)
         return out
+
+    _log("1/6 ENTRADA", f"pergunta={text!r} | perfil={profile} | pref={preference} | turno_anterior={previous}")
     msg=block(text)
     if msg:
+        _log("GUARDRAIL ENTRADA", f"bloqueado: {msg}")
         return stop("fora_de_escopo",msg)
     if llm is None:
         raise ApiError("Preencha uma chave no .env para iniciar uma consulta.")
+
     route=classify(text,profile,preference,previous,llm=llm)
+    _log("2/6 ROTEAMENTO", f"origem={route.origem} | intencao={route.intencao} | itens={route.itens} | "
+         f"estilo={route.estilo} | dano={route.dano} | attrs={route.atributos} | verificar={route.verificar}")
     out["modelos"]["interpretacao"]=llm.label
     out.update(rota=asdict(route),intencao=route.intencao,geracao="Interpretação: "+llm.label)
     if route.intencao=="FORA_DE_ESCOPO":
         return stop("fora_de_escopo","Consulte equipamentos, atributos, tipos de dano e estilos de Bloodborne.")
     if route.pedir:
         return stop("esclarecer",route.pedir)
+
     try:
         rows,query,params=retrieve(route)
     except Incomplete as error:
         return stop("base_incompleta",str(error))
+    _log("3/6 MEMGRAPH", f"{len(rows)} arestas retornadas | params={params}")
     out.update(consulta=query,parametros=params)
+
     status,items,msg=validate(rows,route)
+    _log("4/6 VALIDAÇÃO", f"status={status} | aprovados={[i['id'] for i in items]}")
     if status!="ok":
         return stop(status,msg)
+
     allowed=[i["id"] for i in items]
     evidence={f"E{k}":r for k,r in enumerate((r for r in rows if r["e"]["id"] in allowed),1)}
     compact=pack(evidence,route)
@@ -130,10 +193,12 @@ def answer(text, profile=None, preference=None, previous=None, *, llm):
                 return stop("base_incompleta","O grafo não comprovou todos os filtros da pergunta.")
     try:
         if options:
+            _log("5/6 SÍNTESE", f"modo=prioritize | opcoes={list(options.keys())}")
             priorities=llm.prioritize(text,asdict(route),compact,options)
             plan=from_priorities(priorities,options)
             out.update(opcoes=options,prioridades=priorities)
         else:
+            _log("5/6 SÍNTESE", f"modo=synthesize | itens_permitidos={allowed}")
             plan=llm.synthesize(text,asdict(route),compact)
         choices=verify_plan(plan,evidence,allowed)
         if route.itens and set(allowed)!={p.item for p in choices}:
@@ -142,7 +207,10 @@ def answer(text, profile=None, preference=None, previous=None, *, llm):
             if not set(compact[p.item]["filtros"]).issubset(p.citacoes):
                 raise ValueError("Faltou comprovar um filtro de estilo ou dano.")
     except ValueError as err:
+        _log("GUARDRAIL SAÍDA", f"rejeitado: {err}")
         raise ApiError(f"Resposta rejeitada. {err}") from None
+
+    _log("6/6 FINALIZADO", f"plano={[c.model_dump() for c in choices]} | evidencias={len(evidence)}")
     out["modelos"]["sintese"]=llm.label
     out.update(status="ok",itens=items,evidencias=evidence,contexto=serialize(evidence),
                api_ok=True,geracao="API · "+llm.label,contexto_api=compact,
