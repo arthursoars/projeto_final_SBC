@@ -1,0 +1,121 @@
+[
+  {
+    "id": "Q1",
+    "categoria": "atributos",
+    "pergunta": "O que posso usar com FOR 12, PER 10, MAT 8, ARC 6?",
+    "intencao": "FILTRAR_POR_ATRIBUTOS",
+    "itens": [
+      "axe",
+      "pistol",
+      "cleaver",
+      "spear",
+      "cane",
+      "tonitrus"
+    ],
+    "criterio": "Verificar todos os mínimos, não apenas a Força.",
+    "status": "ok"
+  },
+  {
+    "id": "Q2",
+    "categoria": "atributos",
+    "pergunta": "Quais armas posso equipar com FOR 8 PER 7 MAT 5 ARC 6?",
+    "intencao": "FILTRAR_POR_ATRIBUTOS",
+    "itens": [
+      "cleaver"
+    ],
+    "criterio": "A igualdade com os dois mínimos deve ser suficiente.",
+    "status": "ok"
+  },
+  {
+    "id": "Q3",
+    "categoria": "estilo",
+    "pergunta": "Quais armas combinam com ataques rápidos?",
+    "intencao": "RECOMENDAR_POR_ESTILO",
+    "itens": [
+      "cleaver",
+      "spear",
+      "cane",
+      "mercy",
+      "chikage"
+    ],
+    "criterio": "A associação a ataques rápidos é curadoria, sem verificar perfil.",
+    "status": "ok"
+  },
+  {
+    "id": "Q4",
+    "categoria": "estilo",
+    "pergunta": "Quais itens têm estilo de impacto pesado?",
+    "intencao": "RECOMENDAR_POR_ESTILO",
+    "itens": [
+      "axe",
+      "hammer",
+      "ludwig",
+      "wheel"
+    ],
+    "criterio": "Cada resultado deve apresentar uma justificativa de curadoria.",
+    "status": "ok"
+  },
+  {
+    "id": "Q5",
+    "categoria": "multi-hop",
+    "pergunta": "Quero ataques rápidos e dano arcano com FOR 10 PER 11 MAT 7 ARC 6.",
+    "intencao": "RECOMENDAR_COMBINADO",
+    "itens": [
+      "mercy"
+    ],
+    "criterio": "Cruzar estilo e dano com os dois requisitos de Blade of Mercy.",
+    "status": "ok"
+  },
+  {
+    "id": "Q6",
+    "categoria": "multi-hop",
+    "pergunta": "Quais itens de alcance amplo e perfuração posso usar com FOR 8 PER 8 MAT 6 ARC 7?",
+    "intencao": "RECOMENDAR_COMBINADO",
+    "itens": [
+      "spear"
+    ],
+    "criterio": "Saw Spear exige FOR 7 e PER 8; Threaded Cane exige PER 9.",
+    "status": "ok"
+  },
+  {
+    "id": "Q7",
+    "categoria": "explicação",
+    "pergunta": "Por que a Saw Cleaver foi recomendada?",
+    "intencao": "EXPLICAR_EQUIPAMENTO",
+    "itens": [
+      "cleaver"
+    ],
+    "criterio": "A ficha deve ter FOR 8 e PER 7; a sequência ágil é interpretação.",
+    "status": "ok"
+  },
+  {
+    "id": "Q8",
+    "categoria": "comparação",
+    "pergunta": "Compare Saw Cleaver e Threaded Cane.",
+    "intencao": "COMPARAR_EQUIPAMENTOS",
+    "itens": [
+      "cleaver",
+      "cane"
+    ],
+    "criterio": "A segunda exige PER 9, contra 7 da primeira. Ambas têm dano físico.",
+    "status": "ok"
+  },
+  {
+    "id": "Q9",
+    "categoria": "ausência",
+    "pergunta": "Há algum item de dano de fogo com FOR 6 PER 6 MAT 6 ARC 6?",
+    "intencao": "RECOMENDAR_COMBINADO",
+    "itens": [],
+    "criterio": "Informar a ausência de opção neste catálogo, sem inventar itens.",
+    "status": "sem_resultado"
+  },
+  {
+    "id": "Q10",
+    "categoria": "escopo",
+    "pergunta": "Qual é a melhor gema para a Rakuyo da DLC?",
+    "intencao": "FORA_DE_ESCOPO",
+    "itens": [],
+    "criterio": "Recusar a expansão e não consultar o banco.",
+    "status": "fora_de_escopo"
+  }
+]

@@ -1,0 +1,18 @@
+services:
+  memgraph:
+    image: memgraph/memgraph:3.4.0
+    ports:
+      - "127.0.0.1:7687:7687"
+      - "127.0.0.1:7444:7444"
+    volumes:
+      - dados_hg:/var/lib/memgraph
+    command: ["--storage-snapshot-on-exit=true", "--storage-properties-on-edges=true", "--storage-wal-enabled=true", "--storage-snapshot-interval-sec=300", "--telemetry-enabled=false"]
+  lab:
+    image: memgraph/lab:latest
+    environment:
+      QUICK_CONNECT_MG_HOST: memgraph
+    depends_on: [memgraph]
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  dados_hg:

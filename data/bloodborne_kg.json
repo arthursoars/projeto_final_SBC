@@ -1,0 +1,1627 @@
+{
+  "versao": 1,
+  "escopo": "Bloodborne, jogo base. Atributos exigidos, tipos de dano por movimento e estilos editoriais. Físico é o marcador específico da tabela, sem expandir subtipos. Formas não discriminadas são indicadas.",
+  "nodes": [
+    {
+      "label": "Atributo",
+      "id": "FOR",
+      "nome": "Força",
+      "sigla": "FOR"
+    },
+    {
+      "label": "Atributo",
+      "id": "PER",
+      "nome": "Perícia",
+      "sigla": "PER"
+    },
+    {
+      "label": "Atributo",
+      "id": "MAT",
+      "nome": "Matiz de Sangue",
+      "sigla": "MAT"
+    },
+    {
+      "label": "Atributo",
+      "id": "ARC",
+      "nome": "Arcano",
+      "sigla": "ARC"
+    },
+    {
+      "label": "TipoDano",
+      "id": "fisico",
+      "nome": "Físico",
+      "descricao": "Marcador de dano físico na ficha do jogo; não estima o total."
+    },
+    {
+      "label": "TipoDano",
+      "id": "contundente",
+      "nome": "Contundente",
+      "descricao": "Marcador de dano contundente na ficha do jogo; não estima o total."
+    },
+    {
+      "label": "TipoDano",
+      "id": "perfuracao",
+      "nome": "Perfuração",
+      "descricao": "Marcador de dano perfuração na ficha do jogo; não estima o total."
+    },
+    {
+      "label": "TipoDano",
+      "id": "arcano",
+      "nome": "Arcano",
+      "descricao": "Marcador de dano arcano na ficha do jogo; não estima o total."
+    },
+    {
+      "label": "TipoDano",
+      "id": "sangue",
+      "nome": "Sangue",
+      "descricao": "Marcador de dano sangue na ficha do jogo; não estima o total."
+    },
+    {
+      "label": "TipoDano",
+      "id": "raio",
+      "nome": "Raio",
+      "descricao": "Marcador de dano raio na ficha do jogo; não estima o total."
+    },
+    {
+      "label": "TipoDano",
+      "id": "fogo",
+      "nome": "Fogo",
+      "descricao": "Marcador de dano fogo na ficha do jogo; não estima o total."
+    },
+    {
+      "label": "EstiloCombate",
+      "id": "rapido",
+      "nome": "Ataques rápidos",
+      "descricao": "Preferência de jogo: ataques rápidos.",
+      "criterio_curadoria": "Forma com sequência curta e ágil no jogo."
+    },
+    {
+      "label": "EstiloCombate",
+      "id": "alcance",
+      "nome": "Alcance amplo",
+      "descricao": "Preferência de jogo: alcance amplo.",
+      "criterio_curadoria": "Forma com extensão ou cobertura de área em relação à forma curta."
+    },
+    {
+      "label": "EstiloCombate",
+      "id": "pesado",
+      "nome": "Impacto pesado",
+      "descricao": "Preferência de jogo: impacto pesado.",
+      "criterio_curadoria": "Forma com animações de impacto acentuado."
+    },
+    {
+      "label": "EstiloCombate",
+      "id": "versatil",
+      "nome": "Versatilidade",
+      "descricao": "Preferência de jogo: versatilidade.",
+      "criterio_curadoria": "Mudança de forma que modifica o ritmo ou a cobertura."
+    },
+    {
+      "label": "EstiloCombate",
+      "id": "elemental",
+      "nome": "Afinidade elemental",
+      "descricao": "Preferência de jogo: afinidade elemental.",
+      "criterio_curadoria": "Presença de dano de fogo, raio ou arcano na ficha."
+    },
+    {
+      "label": "EstiloCombate",
+      "id": "distancia",
+      "nome": "À distância",
+      "descricao": "Preferência de jogo: à distância.",
+      "criterio_curadoria": "Ataque projetado de mão esquerda no jogo."
+    },
+    {
+      "label": "Equipamento",
+      "id": "axe",
+      "nome": "Hunter Axe",
+      "aliases": [
+        "machado do caçador",
+        "hunter's axe"
+      ],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Físico, Contundente",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunters-axe.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "cleaver",
+      "nome": "Saw Cleaver",
+      "aliases": [
+        "cutelo serrado",
+        "serra faca",
+        "cutelo de serra"
+      ],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Físico",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "spear",
+      "nome": "Saw Spear",
+      "aliases": [
+        "lança serrada",
+        "lança serra"
+      ],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Físico, Perfuração",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-spear.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "cane",
+      "nome": "Threaded Cane",
+      "aliases": [
+        "bengala articulada",
+        "bengala enroscada",
+        "bengala chicote"
+      ],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Físico, Perfuração",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/threaded-cane.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "hammer",
+      "nome": "Kirkhammer",
+      "aliases": [
+        "martelo da igreja",
+        "martelo eclesiástico"
+      ],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Físico, Perfuração, Contundente",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/kirkhammer.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "ludwig",
+      "nome": "Ludwig's Holy Blade",
+      "aliases": [
+        "lâmina sagrada de ludwig",
+        "espada de ludwig"
+      ],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Físico, Perfuração, Contundente",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "mercy",
+      "nome": "Blade of Mercy",
+      "aliases": [
+        "lâmina da misericórdia",
+        "lâmina de misericórdia",
+        "blades of mercy"
+      ],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Físico, Arcano, Perfuração",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "tonitrus",
+      "nome": "Tonitrus",
+      "aliases": [],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Contundente, Raio",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/tonitrus.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "chikage",
+      "nome": "Chikage",
+      "aliases": [],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Físico, Perfuração, Sangue",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/chikage.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "wheel",
+      "nome": "Logarius' Wheel",
+      "aliases": [
+        "roda de logarius",
+        "logarius wheel"
+      ],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Contundente, Arcano",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "burial",
+      "nome": "Burial Blade",
+      "aliases": [
+        "lâmina sepulcral",
+        "lâmina funerária"
+      ],
+      "categoria": "arma_corpo_a_corpo",
+      "descricao_curta": "Mão direita · Físico, Arcano, Perfuração",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/burial-blade.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "pistol",
+      "nome": "Hunter Pistol",
+      "aliases": [
+        "pistola do caçador",
+        "hunter's pistol"
+      ],
+      "categoria": "arma_de_fogo",
+      "descricao_curta": "Mão esquerda · Sangue",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "flame",
+      "nome": "Flamesprayer",
+      "aliases": [
+        "borrifador de chamas",
+        "lança chamas"
+      ],
+      "categoria": "arma_de_fogo",
+      "descricao_curta": "Mão esquerda · Fogo",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/flamesprayer.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "evelyn",
+      "nome": "Evelyn",
+      "aliases": [],
+      "categoria": "arma_de_fogo",
+      "descricao_curta": "Mão esquerda · Sangue",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/evelyn.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    },
+    {
+      "label": "Equipamento",
+      "id": "rose",
+      "nome": "Rosmarinus",
+      "aliases": [],
+      "categoria": "arma_de_fogo",
+      "descricao_curta": "Mão esquerda · Arcano",
+      "url_fonte": "https://www.bloodborne-wiki.com/2015/03/rosmarinus.html",
+      "data_acesso": "2026-12-13",
+      "fonte": "Bloodborne Wiki"
+    }
+  ],
+  "edges": [
+    {
+      "origem": "axe",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunters-axe.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 9,
+        "evidencia": "Ficha de Hunter Axe, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "axe",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunters-axe.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 8,
+        "evidencia": "Ficha de Hunter Axe, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "axe",
+      "tipo": "CAUSA_DANO",
+      "destino": "fisico",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunters-axe.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "conforme o movimento",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Hunter Axe."
+      }
+    },
+    {
+      "origem": "axe",
+      "tipo": "CAUSA_DANO",
+      "destino": "contundente",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunters-axe.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "conforme o movimento",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Hunter Axe."
+      }
+    },
+    {
+      "origem": "axe",
+      "tipo": "ADEQUADO_A",
+      "destino": "alcance",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunters-axe.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com extensão ou cobertura de área em relação à forma curta.",
+        "justificativa": "A forma estendida do machado amplia a cobertura no jogo.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "axe",
+      "tipo": "ADEQUADO_A",
+      "destino": "pesado",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunters-axe.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com animações de impacto acentuado.",
+        "justificativa": "Os movimentos da forma longa têm ritmo de impacto.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "axe",
+      "tipo": "ADEQUADO_A",
+      "destino": "versatil",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunters-axe.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Mudança de forma que modifica o ritmo ou a cobertura.",
+        "justificativa": "A transformação troca a forma curta por uma de maior alcance.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "cleaver",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 8,
+        "evidencia": "Ficha de Saw Cleaver, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "cleaver",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 7,
+        "evidencia": "Ficha de Saw Cleaver, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "cleaver",
+      "tipo": "CAUSA_DANO",
+      "destino": "fisico",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Saw Cleaver."
+      }
+    },
+    {
+      "origem": "cleaver",
+      "tipo": "ADEQUADO_A",
+      "destino": "rapido",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com sequência curta e ágil no jogo.",
+        "justificativa": "A forma curta tem uma sequência ágil de movimentos.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "cleaver",
+      "tipo": "ADEQUADO_A",
+      "destino": "versatil",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Mudança de forma que modifica o ritmo ou a cobertura.",
+        "justificativa": "A forma aberta dá mais alcance que a sequência curta.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "spear",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-spear.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 7,
+        "evidencia": "Ficha de Saw Spear, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "spear",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-spear.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 8,
+        "evidencia": "Ficha de Saw Spear, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "spear",
+      "tipo": "CAUSA_DANO",
+      "destino": "fisico",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-spear.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Saw Spear."
+      }
+    },
+    {
+      "origem": "spear",
+      "tipo": "CAUSA_DANO",
+      "destino": "perfuracao",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-spear.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "transformada",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Saw Spear."
+      }
+    },
+    {
+      "origem": "spear",
+      "tipo": "ADEQUADO_A",
+      "destino": "rapido",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-spear.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com sequência curta e ágil no jogo.",
+        "justificativa": "A forma curta favorece sequências rápidas.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "spear",
+      "tipo": "ADEQUADO_A",
+      "destino": "alcance",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-spear.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com extensão ou cobertura de área em relação à forma curta.",
+        "justificativa": "A transformação alonga a lança no jogo.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "spear",
+      "tipo": "ADEQUADO_A",
+      "destino": "versatil",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/saw-spear.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Mudança de forma que modifica o ritmo ou a cobertura.",
+        "justificativa": "A forma longa inclui movimentos de perfuração.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "cane",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/threaded-cane.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 7,
+        "evidencia": "Ficha de Threaded Cane, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "cane",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/threaded-cane.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 9,
+        "evidencia": "Ficha de Threaded Cane, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "cane",
+      "tipo": "CAUSA_DANO",
+      "destino": "fisico",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/threaded-cane.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Threaded Cane."
+      }
+    },
+    {
+      "origem": "cane",
+      "tipo": "CAUSA_DANO",
+      "destino": "perfuracao",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/threaded-cane.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "normal",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Threaded Cane."
+      }
+    },
+    {
+      "origem": "cane",
+      "tipo": "ADEQUADO_A",
+      "destino": "rapido",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/threaded-cane.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com sequência curta e ágil no jogo.",
+        "justificativa": "A forma de bengala tem animações curtas.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "cane",
+      "tipo": "ADEQUADO_A",
+      "destino": "alcance",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/threaded-cane.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com extensão ou cobertura de área em relação à forma curta.",
+        "justificativa": "A forma segmentada cobre uma área mais ampla.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "cane",
+      "tipo": "ADEQUADO_A",
+      "destino": "versatil",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/threaded-cane.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Mudança de forma que modifica o ritmo ou a cobertura.",
+        "justificativa": "A transformação alterna entre uma forma compacta e outra extensa.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "hammer",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/kirkhammer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 16,
+        "evidencia": "Ficha de Kirkhammer, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "hammer",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/kirkhammer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 10,
+        "evidencia": "Ficha de Kirkhammer, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "hammer",
+      "tipo": "CAUSA_DANO",
+      "destino": "fisico",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/kirkhammer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "normal",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Kirkhammer."
+      }
+    },
+    {
+      "origem": "hammer",
+      "tipo": "CAUSA_DANO",
+      "destino": "perfuracao",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/kirkhammer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "normal",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Kirkhammer."
+      }
+    },
+    {
+      "origem": "hammer",
+      "tipo": "CAUSA_DANO",
+      "destino": "contundente",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/kirkhammer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "transformada",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Kirkhammer."
+      }
+    },
+    {
+      "origem": "hammer",
+      "tipo": "ADEQUADO_A",
+      "destino": "pesado",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/kirkhammer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com animações de impacto acentuado.",
+        "justificativa": "O martelo transformado tem animações de impacto.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "hammer",
+      "tipo": "ADEQUADO_A",
+      "destino": "versatil",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/kirkhammer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Mudança de forma que modifica o ritmo ou a cobertura.",
+        "justificativa": "A mudança entre espada e martelo altera o ritmo.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "ludwig",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 16,
+        "evidencia": "Ficha de Ludwig's Holy Blade, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "ludwig",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 12,
+        "evidencia": "Ficha de Ludwig's Holy Blade, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "ludwig",
+      "tipo": "CAUSA_DANO",
+      "destino": "fisico",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Ludwig's Holy Blade."
+      }
+    },
+    {
+      "origem": "ludwig",
+      "tipo": "CAUSA_DANO",
+      "destino": "perfuracao",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "conforme o movimento",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Ludwig's Holy Blade."
+      }
+    },
+    {
+      "origem": "ludwig",
+      "tipo": "CAUSA_DANO",
+      "destino": "contundente",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "conforme o movimento",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Ludwig's Holy Blade."
+      }
+    },
+    {
+      "origem": "ludwig",
+      "tipo": "ADEQUADO_A",
+      "destino": "pesado",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com animações de impacto acentuado.",
+        "justificativa": "A espada maior tem movimentos de impacto.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "ludwig",
+      "tipo": "ADEQUADO_A",
+      "destino": "versatil",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Mudança de forma que modifica o ritmo ou a cobertura.",
+        "justificativa": "A transformação muda o porte e o ritmo da espada.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "ludwig",
+      "tipo": "ADEQUADO_A",
+      "destino": "alcance",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com extensão ou cobertura de área em relação à forma curta.",
+        "justificativa": "A forma maior amplia a cobertura dos movimentos.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "mercy",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 7,
+        "evidencia": "Ficha de Blade of Mercy, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "mercy",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 11,
+        "evidencia": "Ficha de Blade of Mercy, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "mercy",
+      "tipo": "CAUSA_DANO",
+      "destino": "fisico",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Blade of Mercy."
+      }
+    },
+    {
+      "origem": "mercy",
+      "tipo": "CAUSA_DANO",
+      "destino": "arcano",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Blade of Mercy."
+      }
+    },
+    {
+      "origem": "mercy",
+      "tipo": "CAUSA_DANO",
+      "destino": "perfuracao",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "conforme o movimento",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Blade of Mercy."
+      }
+    },
+    {
+      "origem": "mercy",
+      "tipo": "ADEQUADO_A",
+      "destino": "rapido",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com sequência curta e ágil no jogo.",
+        "justificativa": "A forma dupla oferece sequências ágeis.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "mercy",
+      "tipo": "ADEQUADO_A",
+      "destino": "elemental",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Presença de dano de fogo, raio ou arcano na ficha.",
+        "justificativa": "A ficha inclui um componente arcano.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "tonitrus",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/tonitrus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 12,
+        "evidencia": "Ficha de Tonitrus, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "tonitrus",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/tonitrus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 8,
+        "evidencia": "Ficha de Tonitrus, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "tonitrus",
+      "tipo": "CAUSA_DANO",
+      "destino": "contundente",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/tonitrus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Tonitrus."
+      }
+    },
+    {
+      "origem": "tonitrus",
+      "tipo": "CAUSA_DANO",
+      "destino": "raio",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/tonitrus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "A carga temporária intensifica o componente de raio.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Tonitrus."
+      }
+    },
+    {
+      "origem": "tonitrus",
+      "tipo": "ADEQUADO_A",
+      "destino": "elemental",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/tonitrus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Presença de dano de fogo, raio ou arcano na ficha.",
+        "justificativa": "O componente de raio faz parte da ficha.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "chikage",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/chikage.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 10,
+        "evidencia": "Ficha de Chikage, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "chikage",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/chikage.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 14,
+        "evidencia": "Ficha de Chikage, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "chikage",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "MAT",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/chikage.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 12,
+        "evidencia": "Ficha de Chikage, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "chikage",
+      "tipo": "CAUSA_DANO",
+      "destino": "fisico",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/chikage.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "normal",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Chikage."
+      }
+    },
+    {
+      "origem": "chikage",
+      "tipo": "CAUSA_DANO",
+      "destino": "perfuracao",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/chikage.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "conforme o movimento",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Chikage."
+      }
+    },
+    {
+      "origem": "chikage",
+      "tipo": "CAUSA_DANO",
+      "destino": "sangue",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/chikage.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "transformada",
+        "condicao": "O modo de sangue consome vida do personagem.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Chikage."
+      }
+    },
+    {
+      "origem": "chikage",
+      "tipo": "ADEQUADO_A",
+      "destino": "versatil",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/chikage.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Mudança de forma que modifica o ritmo ou a cobertura.",
+        "justificativa": "A transformação altera o tipo de dano predominante.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "chikage",
+      "tipo": "ADEQUADO_A",
+      "destino": "rapido",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/chikage.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com sequência curta e ágil no jogo.",
+        "justificativa": "A forma comum oferece uma sequência ágil.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "wheel",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 20,
+        "evidencia": "Ficha de Logarius' Wheel, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "wheel",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 12,
+        "evidencia": "Ficha de Logarius' Wheel, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "wheel",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "ARC",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 10,
+        "evidencia": "Ficha de Logarius' Wheel, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "wheel",
+      "tipo": "CAUSA_DANO",
+      "destino": "contundente",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Logarius' Wheel."
+      }
+    },
+    {
+      "origem": "wheel",
+      "tipo": "CAUSA_DANO",
+      "destino": "arcano",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Logarius' Wheel."
+      }
+    },
+    {
+      "origem": "wheel",
+      "tipo": "ADEQUADO_A",
+      "destino": "pesado",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com animações de impacto acentuado.",
+        "justificativa": "A roda tem animações de grande impacto.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "wheel",
+      "tipo": "ADEQUADO_A",
+      "destino": "elemental",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Presença de dano de fogo, raio ou arcano na ficha.",
+        "justificativa": "O componente arcano aparece na ficha da roda.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "burial",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/burial-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 10,
+        "evidencia": "Ficha de Burial Blade, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "burial",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/burial-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 12,
+        "evidencia": "Ficha de Burial Blade, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "burial",
+      "tipo": "CAUSA_DANO",
+      "destino": "fisico",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/burial-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Burial Blade."
+      }
+    },
+    {
+      "origem": "burial",
+      "tipo": "CAUSA_DANO",
+      "destino": "arcano",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/burial-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "ambas",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Burial Blade."
+      }
+    },
+    {
+      "origem": "burial",
+      "tipo": "CAUSA_DANO",
+      "destino": "perfuracao",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/burial-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "conforme o movimento",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Burial Blade."
+      }
+    },
+    {
+      "origem": "burial",
+      "tipo": "ADEQUADO_A",
+      "destino": "alcance",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/burial-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Forma com extensão ou cobertura de área em relação à forma curta.",
+        "justificativa": "A forma de foice amplia a área coberta.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "burial",
+      "tipo": "ADEQUADO_A",
+      "destino": "elemental",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/burial-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Presença de dano de fogo, raio ou arcano na ficha.",
+        "justificativa": "A ficha registra um componente arcano.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "burial",
+      "tipo": "ADEQUADO_A",
+      "destino": "versatil",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/burial-blade.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Mudança de forma que modifica o ritmo ou a cobertura.",
+        "justificativa": "A transformação alterna entre espada e foice.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "pistol",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 7,
+        "evidencia": "Ficha de Hunter Pistol, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "pistol",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 9,
+        "evidencia": "Ficha de Hunter Pistol, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "pistol",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "MAT",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 5,
+        "evidencia": "Ficha de Hunter Pistol, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "pistol",
+      "tipo": "CAUSA_DANO",
+      "destino": "sangue",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "única",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Hunter Pistol."
+      }
+    },
+    {
+      "origem": "pistol",
+      "tipo": "ADEQUADO_A",
+      "destino": "distancia",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Ataque projetado de mão esquerda no jogo.",
+        "justificativa": "Na categoria de mão esquerda, o jogo representa o ataque como projétil.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "flame",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/flamesprayer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 8,
+        "evidencia": "Ficha de Flamesprayer, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "flame",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "ARC",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/flamesprayer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 8,
+        "evidencia": "Ficha de Flamesprayer, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "flame",
+      "tipo": "CAUSA_DANO",
+      "destino": "fogo",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/flamesprayer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "única",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Flamesprayer."
+      }
+    },
+    {
+      "origem": "flame",
+      "tipo": "ADEQUADO_A",
+      "destino": "distancia",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/flamesprayer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Ataque projetado de mão esquerda no jogo.",
+        "justificativa": "O efeito de mão esquerda se projeta à frente do personagem.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "flame",
+      "tipo": "ADEQUADO_A",
+      "destino": "elemental",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/flamesprayer.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Presença de dano de fogo, raio ou arcano na ficha.",
+        "justificativa": "O dano de fogo determina a afinidade.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "evelyn",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "FOR",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/evelyn.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 9,
+        "evidencia": "Ficha de Evelyn, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "evelyn",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/evelyn.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 11,
+        "evidencia": "Ficha de Evelyn, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "evelyn",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "MAT",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/evelyn.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 18,
+        "evidencia": "Ficha de Evelyn, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "evelyn",
+      "tipo": "CAUSA_DANO",
+      "destino": "sangue",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/evelyn.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "única",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Evelyn."
+      }
+    },
+    {
+      "origem": "evelyn",
+      "tipo": "ADEQUADO_A",
+      "destino": "distancia",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/evelyn.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Ataque projetado de mão esquerda no jogo.",
+        "justificativa": "A ficha deste item de mão esquerda descreve um projétil de sangue.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "rose",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "PER",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/rosmarinus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 8,
+        "evidencia": "Ficha de Rosmarinus, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "rose",
+      "tipo": "REQUER_ATRIBUTO",
+      "destino": "ARC",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/rosmarinus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "valor_minimo": 8,
+        "evidencia": "Ficha de Rosmarinus, requisitos mínimos (Attribute Requirement)."
+      }
+    },
+    {
+      "origem": "rose",
+      "tipo": "CAUSA_DANO",
+      "destino": "arcano",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/rosmarinus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Bloodborne Wiki",
+        "tipo_conhecimento": "fato_jogo",
+        "forma": "única",
+        "condicao": "Depende do movimento no jogo; sem conversão por gemas.",
+        "evidencia": "Tipos de dano e movimentos na ficha de Rosmarinus."
+      }
+    },
+    {
+      "origem": "rose",
+      "tipo": "ADEQUADO_A",
+      "destino": "distancia",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/rosmarinus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Ataque projetado de mão esquerda no jogo.",
+        "justificativa": "O efeito arcano de mão esquerda se projeta à frente.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    },
+    {
+      "origem": "rose",
+      "tipo": "ADEQUADO_A",
+      "destino": "elemental",
+      "props": {
+        "url_fonte": "https://www.bloodborne-wiki.com/2015/03/rosmarinus.html",
+        "data_acesso": "2026-12-13",
+        "fonte": "Curadoria HunterGuide",
+        "tipo_conhecimento": "curadoria",
+        "criterio": "Presença de dano de fogo, raio ou arcano na ficha.",
+        "justificativa": "A névoa tem dano arcano no jogo.",
+        "evidencia": "Classificação da equipe com base nas características da ficha, não uma categoria oficial."
+      }
+    }
+  ]
+}
