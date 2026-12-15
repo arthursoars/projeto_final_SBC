@@ -51,10 +51,12 @@ def json_answer(request,variant=None):
 
 @pytest.fixture
 def api():
+    """Cria um cliente Gemini com respostas JSON simuladas por HTTPX."""
     return get_client("gemini",env={"GEMINI_API_KEY":"sem-credencial"},
                       transport=httpx.MockTransport(json_answer))
 
 @pytest.fixture
 def memgraph():
+    """Exige uma integração ativa no Memgraph antes de executar o teste."""
     if os.getenv("HG_TEST_MEMGRAPH")!="1":
         pytest.skip("Ative HG_TEST_MEMGRAPH=1 com o catálogo carregado em Memgraph.")

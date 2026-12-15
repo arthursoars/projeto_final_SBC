@@ -17,6 +17,7 @@ RETURN properties(e) AS e, type(r) AS rel, properties(r) AS props,
        properties(n) AS n ORDER BY e.nome, rel, n.id"""
 
 def build(route):
+    """Monta um template Cypher parametrizado a partir da rota interpretada."""
     parts=[BASE]
     params={}
     if route.itens:

@@ -10,6 +10,7 @@ from src.llm import ApiError, get_client, PROVIDERS
 CASES=json.loads((ROOT/"data/eval_questions.json").read_text(encoding="utf8"))
 
 def score(q,res):
+    """Compara intenção, conjunto, mínimos, citações e procedência de um caso."""
     items=res["itens"]
     ev=res["evidencias"]
     profile=res["rota"].get("atributos",{})
@@ -33,6 +34,7 @@ def score(q,res):
             "bloqueio":q["status"]!="fora_de_escopo" or not res["consulta"]}
 
 def evaluate(llm,pause=0):
+    """Executa todos os casos de referência e registra aprovação ou falha."""
     records=[]
     for index,case in enumerate(CASES):
         if index and pause and case["status"]!="fora_de_escopo":
@@ -53,6 +55,7 @@ def evaluate(llm,pause=0):
             "casos":records}
 
 def main():
+    """Lê argumentos da avaliação e grava o relatório do provedor selecionado."""
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--api",action="store_true",required=True,
                     help="Fazer chamadas reais à API escolhida. Pode cobrar ou consumir cota.")

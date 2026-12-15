@@ -1,12 +1,14 @@
-"""Filtros de domínio e conferência do plano de síntese."""
+"""Aplica filtros de domínio e valida os planos estruturados gerados pela API."""
 import re
 import unicodedata
 
 def norm(raw):
+    """Normaliza texto para comparação com acentos, caixa e pontuação removidos."""
     plain = unicodedata.normalize("NFKD", raw.casefold()).encode("ascii","ignore").decode()
     return " ".join(re.findall(r"[a-z0-9]+", plain))
 
 def block(text):
+    """Recusa perguntas fora do catálogo, fora do escopo ou superiores ao limite permitido."""
     if len(text)>600:
         return "Faça uma pergunta de até 600 caracteres."
     q = norm(text)

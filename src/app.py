@@ -1,4 +1,4 @@
-"""Execute a partir da raiz: python -m streamlit run src/app.py"""
+"""Define a interface Streamlit do HunterGuide e coordena consulta e histórico."""
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -38,6 +38,7 @@ if "history" not in state:
     state.turn=0
 
 def clear():
+    """Limpa conversa, perfil e preferências mantidos na sessão do navegador."""
     state.history=[]
     state.previous=[]
     for k in (*ATTRS,"style"):
@@ -112,6 +113,7 @@ for col,(label,question) in zip(cols,examples):
         picked=question
 
 def show_result(res,turn,latest):
+    """Exibe resposta, tabelas, evidências, grafo e contexto da consulta."""
     with st.chat_message("user"):
         st.text(res["pergunta"])
     with st.chat_message("assistant"):

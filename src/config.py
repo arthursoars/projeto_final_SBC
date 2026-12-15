@@ -1,3 +1,4 @@
+"""Centraliza configuração, chaves de ambiente e estruturas do catálogo em memória."""
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ def settings(path=None):
     return {**os.environ, **{k:v for k,v in values.items() if v and v.strip()}}
 
 def _database():
+    """Resolve endereço e autenticação do Memgraph a partir da configuração."""
     env = settings()
     return (env.get("MEMGRAPH_URI") or "bolt://127.0.0.1:7687",
             (env.get("MEMGRAPH_USER", ""), env.get("MEMGRAPH_PASSWORD", "")))

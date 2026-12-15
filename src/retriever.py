@@ -5,12 +5,15 @@ from .db import execute
 from .queries import build
 
 class Incomplete(Exception):
+    """Indica divergência, carga incompleta ou dados insuficientes no grafo."""
     pass
 
 def no_label(i):
+    """Remove metadados internos de rótulo antes de montar a linha de evidência."""
     return {k:v for k,v in NODES[i].items() if k!="label"}
 
 def reference():
+    """Constrói o grafo esperado a partir do catálogo JSON para conferência."""
     graph=defaultdict(list)
     for edge in DATA["edges"]:
         i=edge["origem"]
@@ -21,6 +24,7 @@ def reference():
     return graph
 
 def retrieve(route):
+    """Executa a consulta fixa e compara o resultado com o catálogo de origem."""
     query,params=build(route)
     graph=reference()
     counts = execute("MATCH (n:HunterGuide) OPTIONAL MATCH (n)-[r]->(:HunterGuide) "
@@ -35,6 +39,7 @@ def retrieve(route):
     return rows,query,params
 
 def serialize(evidence):
+    """Serializa arestas e procedência em texto legível para diagnóstico e contexto."""
     lines=[]
     for key,row in evidence.items():
         e,p,n=row["e"],row["props"],row["n"]

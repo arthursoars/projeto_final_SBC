@@ -2,6 +2,7 @@
 from .config import ATTRS, NODES
 
 def validate(rows,route):
+    """Agrupa evidências, exige mínimos aplicáveis e separa estados de resposta."""
     if not rows:
         return "sem_resultado",[], "Nenhum item deste catálogo atende à combinação pedida."
     items={}
@@ -48,6 +49,7 @@ def validate(rows,route):
     return "ok",passed,""
 
 def requirement_text(item,profile,refs=None):
+    """Descreve requisitos mínimos e compara cada valor conhecido do perfil."""
     parts=[]
     for k in ATTRS:
         if k in item["requisitos"]:

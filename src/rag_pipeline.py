@@ -1,4 +1,4 @@
-"""Orquestra intenção, consulta, validação, síntese extrativa e explicação."""
+"""Orquestra a pipeline completa: entrada, intenção, consulta, validação e síntese."""
 from dataclasses import asdict
 from .config import NODES
 from .guardrails import block,verify_plan
@@ -8,6 +8,7 @@ from .retriever import retrieve,serialize,Incomplete
 from .validator import validate,requirement_text
 
 def phrase(row):
+    """Converte uma aresta recuperada em uma frase neutra e verificável."""
     n,p=row["n"],row["props"]
     if row["rel"]=="REQUER_ATRIBUTO":
         return f"Fato do jogo: exige {p['valor_minimo']} em {n['nome']}."
@@ -16,6 +17,7 @@ def phrase(row):
     return f"Curadoria: {n['nome']}. {p['justificativa']}"
 
 def render(items,evidence,route,choices):
+    """Formata a resposta textual, os destaques e as citações verificadas."""
     by_id={item["id"]:item for item in items}
     if route.intencao=="COMPARAR_EQUIPAMENTOS":
         a,b=items
@@ -113,7 +115,7 @@ def pack(evidence,route):
     return groups
 
 def filter_options(compact):
-    """Vincula cada ênfase ao item e a todos os filtros que ele satisfaz."""
+    """Vincula cada ênfase ao item e a todos os filtros que satisfaz."""
     options={}
     for item,group in compact.items():
         required=group["filtros"]
@@ -139,15 +141,18 @@ def from_priorities(priorities,options):
 DEBUG_LOGS = True
 
 def _log(etapa, detalhe):
+    """Registra uma etapa da consulta com detalhes úteis para diagnóstico."""
     if DEBUG_LOGS:
         print(f"[{etapa}] {detalhe}", flush=True)
 
 
 def answer(text, profile=None, preference=None, previous=None, *, llm):
+    """Executa a consulta GraphRAG e devolve estado, evidências e resposta final."""
     out={"pergunta":text,"backend":"memgraph","intencao":"FORA_DE_ESCOPO","status":"fora_de_escopo",
          "itens":[],"evidencias":{},"consulta":"","parametros":{},"contexto":"",
          "rota":{},"geracao":"sem síntese","resposta":"","api_ok":False,"modelos":{}}
     def stop(status,msg):
+        """Atualiza o estado de parada e mantém o formato de saída uniforme."""
         _log("PARADA", f"status={status} | msg={msg}")
         out.update(status=status,resposta=msg)
         return out

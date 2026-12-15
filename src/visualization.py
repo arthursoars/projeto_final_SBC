@@ -7,6 +7,7 @@ from .rag_pipeline import phrase
 COLORS={"REQUER_ATRIBUTO":"#82b9d2","CAUSA_DANO":"#df8b80","ADEQUADO_A":"#a8c7a1"}
 
 def graph_html(evidence, selected):
+    """Gera uma visualização PyVis isolada da vizinhança de um equipamento."""
     rows=[(key,r) for key,r in evidence.items() if r["e"]["id"]==selected]
     if not rows:
         return ""

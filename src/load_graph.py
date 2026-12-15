@@ -7,10 +7,12 @@ from .config import DATA, TARGET
 from .db import session
 
 def check(condition, msg):
+    """Interrompe a carga quando uma condição estrutural ou de integridade falha."""
     if not condition:
         raise ValueError(msg)
 
 def validate(data):
+    """Valida nós, arestas, procedência e relações obrigatórias antes da carga."""
     nodes = {n["id"]: n for n in data["nodes"]}
     check(len(nodes) == len(data["nodes"]), "ID repetido")
     for i, n in nodes.items():
@@ -45,6 +47,7 @@ def validate(data):
     return len(nodes), len(seen)
 
 def load(reset=False):
+    """Cria ou atualiza o grafo HunterGuide em uma única transação Bolt."""
     totals = validate(DATA)
     with session() as s, s.begin_transaction() as tx:
         if reset:

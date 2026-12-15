@@ -17,6 +17,7 @@ DAMAGE_NAMES = {"fisico":r"fisic[oa]","contundente":r"contundente","perfuracao":
 
 @dataclass
 class Route:
+    """Representa intenção, filtros e critérios extraídos de uma pergunta."""
     intencao: str
     itens: list[str] = field(default_factory=list)
     estilo: str | None = None
@@ -27,6 +28,7 @@ class Route:
     pedir: str = ""
 
 def anchors(q):
+    """Localiza itens pelo nome exato ou por aproximação controlada de grafia."""
     hits = []
     words = q.split()
     for i, item in ITEMS.items():
@@ -40,6 +42,7 @@ def anchors(q):
     return list(dict.fromkeys(i for _,_,i in sorted(hits)))
 
 def extract(q):
+    """Extrai atributos numéricos da pergunta e preserva o restante do texto."""
     attrs = {}
     remaining = q
     for k, names in ATTR_NAMES.items():
@@ -52,9 +55,11 @@ def extract(q):
     return attrs, remaining
 
 def term(q, patterns):
+    """Retorna o identificador cujo padrão de palavras ocorre no texto normalizado."""
     return next((k for k,v in patterns.items() if re.search(r"\b(?:"+v+r")\b",q)),None)
 
 def classify(text, profile=None, preference=None, previous=None, *, llm):
+    """Converte pergunta, perfil e turno anterior em uma rota consultável."""
     q=norm(text)
     values, rest=extract(q)
     attrs={k:v for k,v in (profile or {}).items() if k in ATTRS and v is not None}

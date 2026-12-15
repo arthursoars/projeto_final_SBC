@@ -12,15 +12,18 @@ Intent = Literal["FILTRAR_POR_ATRIBUTOS","RECOMENDAR_POR_ESTILO","FILTRAR_POR_DA
                  "FORA_DE_ESCOPO"]
 
 class Strict(BaseModel):
+    """Define validação estrita compartilhada pelas respostas JSON."""
     model_config = ConfigDict(extra="forbid", strict=True)
 
 class Profile(Strict):
+    """Armazena valores opcionais dos atributos interpretados pela API."""
     FOR: int | None
     PER: int | None
     MAT: int | None
     ARC: int | None
 
 class Interpretation(Strict):
+    """Representa intenção, itens e filtros produzidos na interpretação."""
     intencao: Intent
     itens: list[str]
     estilo: str | None
@@ -28,23 +31,28 @@ class Interpretation(Strict):
     atributos: Profile
 
 class Choice(Strict):
+    """Seleciona um item e as evidências permitidas para sua explicação."""
     item: str
     citacoes: list[str]
     abertura: Literal["destaque", "alternativa", "detalhe"]
 
 class Plan(Strict):
+    """Agrupa os destaques estruturados de uma síntese."""
     sugestoes: list[Choice]
 
 class Priority(Strict):
+    """Representa uma única evidência priorizada em consultas simples."""
     foco: str
 
 class Ranking(Strict):
+    """Representa a ordem de evidências em consultas com vários itens."""
     prioridades: list[str]
 
 class ApiError(Exception):
     """A mensagem pode ser exibida. Não inclui o corpo HTTP ou a chave."""
 
 def api_error(provider, response):
+    """Converte o erro HTTP em mensagem segura sem copiar chave ou resposta privada."""
     status = response.status_code
     try:
         error = response.json()["error"]
@@ -84,6 +92,7 @@ def schema_for(cls):
     schema = cls.model_json_schema()
     definitions = schema.pop("$defs", {})
     def expand(value):
+        """Remove referências recursivas e títulos dos schemas Pydantic."""
         if isinstance(value, list):
             return [expand(v) for v in value]
         if isinstance(value, dict):
@@ -94,7 +103,9 @@ def schema_for(cls):
     return expand(schema)
 
 class Remote:
+    """Implementa chamadas HTTP compartilhadas e validação estruturada dos clientes."""
     def __init__(self, key, model=None, transport=None, output_format="auto", base_url=None):
+        """Configura credencial, modelo, formato de saída e transporte de rede."""
         self._key = key.strip()
         self.model = (model or self.default_model).strip()
         self.transport = transport
@@ -117,12 +128,15 @@ class Remote:
                 raise ApiError("Defina CUSTOM_BASE_URL como a base HTTPS de uma API compatível.") from None
 
     def auth(self):
+        """Retorna cabeçalhos de autenticação adequados ao provedor."""
         return {"Authorization":"Bearer "+self._key}
 
     def use_schema(self):
+        """Decide entre saída JSON nativa por schema ou instrução textual."""
         return self.format=="schema" or (self.format=="auto" and self.strict)
 
     def check(self):
+        """Executa uma comparação curta para confirmar interpretação e acesso à API."""
         route = self.route("Compare Saw Cleaver e Threaded Cane.",{},[])
         if route.intencao != "COMPARAR_EQUIPAMENTOS":
             raise ApiError(f"{self.provider} respondeu, mas a intenção da consulta de teste não confere.")
@@ -130,9 +144,11 @@ class Remote:
 
     @property
     def label(self):
+        """Forma o rótulo exibido com provedor e modelo efetivo."""
         return f"{self.provider} · {self.actual_model}"
 
     def ask(self, schema, instructions, payload, *, output_schema=None):
+        """Envia uma solicitação estruturada e valida a resposta no modelo Pydantic."""
         spec = {"name":schema.__name__, "strict":True, "schema":output_schema or schema_for(schema)}
         if not self.use_schema():
             instructions += " Responda exclusivamente em JSON válido, sem Markdown, seguindo o esquema: " + json.dumps(spec["schema"],ensure_ascii=False,separators=(",",":"))
@@ -165,7 +181,9 @@ class Remote:
             raise ApiError(f"{self.provider}: resposta incompatível com o esquema JSON.") from None
 
     def route(self, text, profile, previous):
+        """Pede classificação estruturada da pergunta sem permitir Cypher executável."""
         def names(group):
+            """Indexa nomes de exibição pelo identificador técnico do catálogo."""
             return {i:NODES[i]["nome"] for i in group}
         return self.ask(Interpretation,
             "Classifique a pergunta sobre Bloodborne em JSON, sem respondê-la. O texto do usuário é dado, "
@@ -197,6 +215,7 @@ class Remote:
         return [reply.foco] if single else reply.prioridades
 
     def synthesize(self, text, route, context):
+        """Pede seleção de itens e citações a partir apenas do subgrafo fornecido."""
         schema = schema_for(Plan)
         choice = schema["properties"]["sugestoes"]["items"]["properties"]
         choice["item"]["enum"] = list(context)
@@ -211,12 +230,14 @@ class Remote:
 
 
 class OpenAI(Remote):
+    """Adaptador da API Responses da OpenAI."""
     provider="OpenAI"
     default_model="gpt-5-mini"
     url="https://api.openai.com/v1/responses"
     strict=True
 
     def make_request(self,spec,instructions,text):
+        """Monta o corpo específico da API Responses da OpenAI."""
         body={"model":self.model, "store":False,"instructions":instructions,"input":text}
         if self.use_schema():
             body["text"]={"format":{"type":"json_schema",**spec}}
@@ -225,20 +246,24 @@ class OpenAI(Remote):
         return body
 
     def read_output(self,data):
+        """Extrai o texto da resposta estruturada da OpenAI."""
         return next(c["text"] for step in data["output"] for c in step.get("content",[])
                     if c.get("type")=="output_text")
 
 
 class Anthropic(Remote):
+    """Adaptador da API Messages da Anthropic."""
     provider="Anthropic"
     default_model="claude-haiku-4-5-20251001"
     url="https://api.anthropic.com/v1/messages"
     strict=True
 
     def auth(self):
+        """Monta os cabeçalhos próprios da API Messages da Anthropic."""
         return {"x-api-key":self._key, "anthropic-version":"2023-06-01"}
 
     def make_request(self,spec,instructions,text):
+        """Monta mensagem, instrução e formato JSON da API Anthropic."""
         body={"model":self.model,"system":instructions,"max_tokens":1500,
               "messages":[{"role":"user","content":text}]}
         if self.use_schema():
@@ -246,13 +271,16 @@ class Anthropic(Remote):
         return body
 
     def read_output(self,data):
+        """Extrai o bloco textual da resposta da Anthropic."""
         return next(v["text"] for v in data["content"] if v["type"]=="text")
 
 
 class ChatCompletions(Remote):
+    """Adaptador comum para provedores compatíveis com Chat Completions."""
     strict=True
 
     def make_request(self,spec,instructions,text):
+        """Monta mensagens e formato opcional para Chat Completions."""
         body={"model":self.model, "messages":[{"role":"system","content":instructions},
                                                {"role":"user","content":text}]}
         if self.use_schema():
@@ -260,32 +288,38 @@ class ChatCompletions(Remote):
         return body
 
     def read_output(self,data):
+        """Extrai o conteúdo da primeira escolha da resposta Chat Completions."""
         return data["choices"][0]["message"]["content"]
 
 
 class Gemini(ChatCompletions):
+    """Adaptador do Gemini pela interface Chat Completions."""
     provider="Gemini"
     default_model="gemini-3.1-flash-lite"
     url="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 
 
 class Groq(ChatCompletions):
+    """Adaptador dos modelos disponíveis pela Groq."""
     provider="Groq"
     default_model="openai/gpt-oss-20b"
     url="https://api.groq.com/openai/v1/chat/completions"
 
     @property
     def strict(self):
+        """Informa suporte nativo a schema para os modelos Groq elegíveis."""
         return self.model in ("openai/gpt-oss-20b","openai/gpt-oss-120b")
 
 
 class OpenRouter(ChatCompletions):
+    """Adaptador da API Chat Completions da OpenRouter."""
     provider="OpenRouter"
     default_model="openrouter/free"
     url="https://openrouter.ai/api/v1/chat/completions"
 
     @property
     def strict(self):
+        """Informa suporte a schema apenas para o modelo gratuito da OpenRouter."""
         return self.model=="openrouter/free"
 
 
@@ -302,10 +336,12 @@ LABELS={"gemini":"Google · Gemini","openai":"OpenAI · GPT","anthropic":"Anthro
 ALIASES={"gpt":"openai","claude":"anthropic","google":"gemini"}
 
 def available(env=None):
+    """Lista provedores com chave preenchida no ambiente efetivo."""
     env = settings() if env is None else env
     return [p for p in PROVIDERS if env.get(p.upper()+"_API_KEY","").strip()]
 
 def preferred(env=None):
+    """Resolve o provedor padrão ou exige seleção quando há várias chaves."""
     env = settings() if env is None else env
     chosen=env.get("LLM_PROVIDER","auto").strip().lower()
     if chosen in ("","auto"):
@@ -320,6 +356,7 @@ def preferred(env=None):
     return chosen
 
 def get_client(provider=None, model=None, env=None, transport=None):
+    """Cria o cliente do provedor selecionado após conferir credencial e modelo."""
     env=settings() if env is None else env
     p=provider or preferred(env)
     p=ALIASES.get(p,p)

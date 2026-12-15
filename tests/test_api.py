@@ -18,9 +18,11 @@ URLS={
 
 @pytest.mark.parametrize("provider",URLS)
 def test_protocol_and_key_isolation(provider):
+    """Verifica protocolo, chave usada e ausência de vazamento entre provedores."""
     env={p.upper()+"_API_KEY":"teste-"+p for p in URLS}
     env.update(CUSTOM_MODEL="modelo-privado",CUSTOM_BASE_URL="https://example.invalid/v1")
     def handle(req):
+        """Valida URL, autenticação e formato usado em uma requisição."""
         assert str(req.url)==URLS[provider]
         body=json.loads(req.content)
         if provider=="anthropic":
@@ -41,6 +43,7 @@ def test_protocol_and_key_isolation(provider):
     assert "verificada" in cli.check()
 
 def test_file_selection_and_hot_reload(tmp_path):
+    """Confirma prioridade do arquivo .env e troca segura de configuração."""
     path=tmp_path/".env"
     path.write_text("GEMINI_API_KEY=teste1\nGEMINI_MODEL=modelo-1\n")
     clean=lambda: {k:v for k,v in settings(path).items() if k in {"GEMINI_MODEL","GEMINI_API_KEY","GROQ_API_KEY"}}
@@ -56,8 +59,10 @@ def test_file_selection_and_hot_reload(tmp_path):
 @pytest.mark.parametrize("code,token",[(401,"authentication_error"),(403,"forbidden"),
              (404,"model_not_found"),(429,"insufficient_quota"),(429,"rate_limit_exceeded"),(503,"")])
 def test_api_error_does_not_echo_or_switch(code,token):
+    """Garante mensagem segura e ausência de troca automática de provedor."""
     calls=[]
     def serve(req):
+        """Retorna uma falha HTTP simulada e registra o endereço chamado."""
         calls.append(req.url)
         return httpx.Response(code,json={"error":{"code":token,"message":"chave-de-teste-privada"}})
     api=get_client("groq",env={"GROQ_API_KEY":"chave-de-teste-privada"},transport=httpx.MockTransport(serve))
@@ -67,11 +72,13 @@ def test_api_error_does_not_echo_or_switch(code,token):
     assert len(calls)==1
 
 def test_no_credentials_means_no_answer():
+    """Recusa criação de cliente ou consulta sem credencial configurada."""
     with pytest.raises(ApiError): get_client(env={})
     with pytest.raises(ApiError): answer("Explique a Saw Cleaver",llm=None)
 
 @pytest.mark.parametrize("provider",URLS)
 def test_full_flow_with_real_memgraph(memgraph,provider):
+    """Exercita interpretação, recuperação, validação e síntese com banco ativo."""
     key=provider.upper()+"_API_KEY"
     env={key:"teste", "CUSTOM_MODEL":"modelo","CUSTOM_BASE_URL":"https://example.invalid/v1"}
     client=get_client(provider,env=env,transport=httpx.MockTransport(json_answer))
