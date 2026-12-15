@@ -1,0 +1,148 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage{graphicx,url,booktabs,array}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\sloppy
+\title{HunterGuide: recomendação explicável de equipamentos em Bloodborne com grafo de propriedades e GraphRAG}
+\author{Gabriel Rafá Martins Freire\inst{1}, José Artur Soares Afreu\inst{1}}
+\address{Sistemas Baseados em Conhecimento -- Ciência da Computação\\
+Universidade Federal da Paraíba (UFPB)\\
+Matrículas: 20230145310 e 20230146550, respectivamente}
+\begin{document}
+\maketitle
+\begin{abstract}
+HunterGuide answers questions about 15 items in the base game Bloodborne. The property graph separates attribute requirements from editorial playstyle preferences. Cypher queries retrieve evidence, and a language model selects and orders grounded statements. The graph contains 32 nodes and 96 edges. All ten predefined cases passed on Memgraph with mocked API responses. These tests check retrieval and validation, not live model quality.
+\end{abstract}
+\begin{resumo}
+O HunterGuide responde a perguntas sobre 15 equipamentos de Bloodborne. O grafo separa requisitos de atributos de preferências de estilo definidas pela equipe. Consultas Cypher parametrizadas recuperam evidências que um modelo de linguagem seleciona e ordena para formular uma explicação. A base contém 32 nós e 96 arestas. O sistema reproduziu os resultados esperados em dez casos com Memgraph real e respostas simuladas da API. A avaliação mede a recuperação e a validação, não a qualidade do modelo remoto.
+\end{resumo}
+
+\section{Introdução}
+Em Bloodborne, o nome de um atributo pode coincidir com o de um tipo de dano. Um jogador que procura dano arcano, por exemplo, pode excluir por engano um item cuja ficha não exige pontos mínimos no atributo Arcano. Outra dificuldade é distinguir um requisito objetivo, como Perícia mínima, da impressão de que um equipamento favorece um estilo ágil.
+
+O HunterGuide organiza essas distinções em um grafo de propriedades e responde em português. Seu objetivo é identificar quais itens cadastrados satisfazem os critérios declarados e mostrar por que cada resultado entrou na resposta. O protótipo segue a Trilha B da disciplina e adota recuperação local sobre grafo, conforme a abordagem de GraphRAG discutida por Souza (2026). A seleção cobre apenas o jogo base. A expansão, a otimização de gemas e o cálculo do dano total estão fora do escopo.
+
+\section{Aquisição e modelagem do conhecimento}
+O catálogo reúne 11 itens de mão direita e quatro de mão esquerda. As páginas de equipamentos da \textit{Bloodborne Wiki} (2026a, 2026b) serviram de base para registrar requisitos, tipos de dano e condições. Cada relação guarda o endereço da ficha específica e a data de consulta. O arquivo \path{data/bloodborne_kg.json} preserva os registros e permite reproduzir a carga sem consultar a página durante a demonstração.
+
+\subsection{Esquema do grafo}
+Todo nó tem identificador estável e nome. Os nós \texttt{Equipamento} também têm categoria, nomes alternativos, descrição curta, fonte e data. Os quatro nós \texttt{Atributo} incluem siglas: Força (FOR), Perícia (PER), Matiz de Sangue (MAT) e Arcano (ARC). Há sete nós \texttt{TipoDano} e seis nós \texttt{EstiloCombate}. Cada estilo explicita o critério da associação. O rótulo técnico \texttt{HunterGuide} delimita o conjunto no banco. A Tabela~\ref{tab:edges} descreve as relações que partem de equipamentos.
+
+\begin{table}[htb]
+\centering
+\caption{Relações do catálogo e propriedades que justificam a seleção.}
+\label{tab:edges}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Relação & Destino & Total & Informação da aresta\\
+\midrule
+\texttt{REQUER\_ATRIBUTO} & Atributo & 34 & Mínimo inteiro\\
+\texttt{CAUSA\_DANO} & TipoDano & 30 & Forma e condição\\
+\texttt{ADEQUADO\_A} & EstiloCombate & 32 & Critério e justificativa\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O mínimo pertence à relação, pois diferentes itens exigem valores distintos para o mesmo atributo. A Saw Cleaver exige Perícia 7 e a Threaded Cane exige Perícia 9. Um único valor no nó Perícia seria incapaz de representar ambos. Da mesma forma, o atributo \texttt{ARC} e o tipo de dano \texttt{arcano} são nós distintos, mesmo quando compartilham o nome exibido.
+
+\subsection{Proveniência e interpretação}
+A propriedade \texttt{tipo\_conhecimento} distingue as 64 relações factuais das 32 relações de curadoria. As primeiras descrevem mínimos ou tipos de dano. A coexistência de tipos não implica que todos se apliquem a cada movimento. As segundas expressam uma interpretação qualitativa. Por exemplo, a equipe associa a forma dupla da Blade of Mercy a ataques rápidos pela agilidade da sequência. Essa preferência não é uma classe oficial nem uma medição de duração.
+
+O carregador verifica identificadores, extremos, duplicatas, valores mínimos, referências e presença das três famílias de relações em cada ficha. Uma transação Bolt utiliza \texttt{MERGE} para atualizar nós e arestas. Repetir a carga sobre a mesma versão preserva as contagens. A reconstrução opcional restringe a remoção ao espaço de nomes do projeto. A leitura verifica contagens e compara cada ficha retornada com os registros de origem, uma operação viável neste recorte pequeno.
+
+\section{Arquitetura e processo de consulta}
+A aplicação Streamlit recebe uma pergunta e, opcionalmente, valores do personagem. A geração aumentada por recuperação fornece informação externa ao modelo antes da resposta (Lewis et al., 2020). No HunterGuide, o contexto é um subgrafo recuperado por relações explícitas. Escolhemos percursos locais porque a pergunta depende de desigualdades exatas e de poucos tipos de ligação. Uma medida de semelhança textual, sozinha, não garante o cumprimento dos mínimos.
+
+\begin{table}[htb]
+\centering
+\caption{Correspondência entre o sistema especialista e a implementação.}
+\small
+\begin{tabular}{@{}p{4.4cm}p{10cm}@{}}
+\toprule
+Componente & Implementação\\
+\midrule
+Aquisição & Seleção de fichas, curadoria, validação e carga em Python.\\
+Base de conhecimento & Grafo de propriedades persistido em Memgraph.\\
+Memória de trabalho & Perfil, intenção, referência anterior e relações recuperadas.\\
+Motor de inferência & Seleção de consultas Cypher e conferência dos predicados.\\
+Explicação & Síntese condicionada, citações, grafo interativo e URLs.\\
+Interface & Pergunta em português e painel de atributos no Streamlit.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretação e recuperação}
+O primeiro filtro rejeita, entre outros casos, pedidos explícitos sobre a expansão. A API escolhida recebe a pergunta e um vocabulário de identificadores. Há suporte a Gemini, OpenAI, Claude, Groq, OpenRouter e serviços compatíveis. Seu retorno estruturado indica intenção, itens, estilo, dano e valores. Regras em Python conferem esses campos, resolvem nomes alternativos e usam aproximação textual para grafias próximas. O modelo nunca fornece uma instrução executável ao banco.
+
+As intenções cobrem filtro por atributos, por estilo, por dano, combinações, explicação, comparação e rejeição de escopo. Para comparar, o recuperador expande a vizinhança imediata de dois equipamentos. Em uma consulta combinada, o mesmo nó deve ter relações com o estilo e o dano pedidos, além de satisfazer os requisitos aplicáveis. O padrão une os caminhos que passam pelo equipamento. O Cypher usa modelos fixos com parâmetros.
+
+Seja $R(e)$ o conjunto de pares $(a,m)$ que associam o equipamento $e$ ao atributo $a$ com mínimo $m$. Para um perfil $p$ completo nos atributos relevantes, a condição de compatibilidade é
+\[
+ C(e,p) \;=\; \bigwedge_{(a,m)\in R(e)} p(a)\geq m .
+\]
+Se um valor conhecido já viola o mínimo, o candidato é eliminado da recomendação. Se ainda falta um valor decisivo, o sistema o solicita. Na triagem Cypher, o limite superior 99 preserva candidatos com valor ausente. A verificação em Python exige o valor real antes de aprovar a lista. Consultas de estilo sem perfil não afirmam compatibilidade.
+
+\subsection{Síntese e verificação}
+Após a validação, cada relação recebe um código de evidência, válido só para a consulta atual. A serialização inclui origem, relação, propriedades, destino, procedência e data. A segunda chamada envia a pergunta e uma versão compacta do subgrafo ao mesmo provedor. Usamos síntese extrativa: o modelo escolhe até três destaques e ordena suas evidências. A aplicação verifica os identificadores, a ligação de cada evidência ao item e a presença dos filtros pedidos. As frases são realizadas a partir das propriedades verificadas. Todos os itens aprovados continuam acessíveis na tabela, inclusive os que não receberam destaque.
+
+Esse contrato limita a liberdade de redação, mas permite rejeitar uma citação pertencente a outro item. Se a API falhar ou o plano for inválido, a aplicação informa o erro e não produz uma recomendação. A interface permite conferir intenção, parâmetros, consulta, relações, fontes e plano de síntese.
+
+\section{Demonstração e avaliação}
+A pergunta central foi: \textit{Quero ataques rápidos e dano arcano com FOR 10, PER 11, MAT 7 e ARC 6.} A resposta contém apenas a Blade of Mercy. A Figura~\ref{fig:demo} mostra a vizinhança devolvida. A associação ao estilo vem de E2, enquanto E3 identifica o tipo de dano. As relações E6 e E7 exigem Força 7 e Perícia 11. O perfil satisfaz $10\geq7$ e $11\geq11$. A ausência de uma exigência de Arcano na ficha explica por que ARC 6 não elimina o item.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.88\linewidth]{grafo.png}
+\caption{Vizinhança recuperada para a Blade of Mercy. Os nós azuis indicam atributos; os verdes, estilos de curadoria; os vermelhos, tipos de dano.}
+\label{fig:demo}
+\end{figure}
+
+\subsection{Protocolo}
+O arquivo \path{data/eval_questions.json} fixa dez perguntas, intenções, conjuntos de resultados e critérios de conferência. A avaliação verifica a igualdade de conjuntos, o estado da consulta, mínimos quando aplicáveis, relações esperadas, vínculos de citações e procedência. Para uma pergunta bloqueada verifica também se não houve consulta. As respostas completas estão em \path{results/evaluation_results.json}.
+
+O ensaio usou Memgraph 3.4.0 via Bolt, com respostas simuladas nas etapas de interpretação e síntese. Duas cargas consecutivas preservaram 32 nós e 96 relações. Após reiniciar o banco, verificamos a permanência das 96 relações. A Tabela~\ref{tab:eval} resume os dez casos. Testes adicionais cobriram seis configurações de API, citações inválidas e falhas de autenticação. Não foram usadas credenciais reais.
+
+\clearpage
+\begin{table}[htb]
+\centering
+\caption{Memgraph com API simulada. Os dez casos coincidiram com o gabarito.}
+\label{tab:eval}
+\small
+\begin{tabular}{@{}lp{6.3cm}p{6.45cm}@{}}
+\toprule
+ID & Pergunta resumida & Resultado observado\\
+\midrule
+Q1 & Perfil 12/10/8/6 (FOR/PER/MAT/ARC) & Seis itens compatíveis\\
+Q2 & Perfil 8/7/5/6 & Apenas Saw Cleaver\\
+Q3 & Ataques rápidos & Cinco itens por curadoria\\
+Q4 & Impacto pesado & Quatro itens por curadoria\\
+Q5 & Rapidez, dano arcano e perfil & Blade of Mercy\\
+Q6 & Alcance, perfuração e perfil & Saw Spear\\
+Q7 & Razão da escolha da Saw Cleaver & Mínimos e agilidade da forma curta\\
+Q8 & Saw Cleaver e Threaded Cane & Dano físico comum; Perícia 7 e 9\\
+Q9 & Fogo com todos os atributos em 6 & Nenhuma opção no catálogo\\
+Q10 & Gemas para um item da expansão & Fora de escopo, sem consulta\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretação e limites}
+Os dez resultados mostram concordância com o gabarito deste recorte. Não estimam o desempenho em perguntas livres nem validam a qualidade de uma chamada real à API. Os critérios de estilo refletem a seleção da equipe e podem variar entre jogadores. As perguntas de teste foram definidas sobre a própria base, sem avaliação independente. O sistema interpreta um estilo e um dano de cada vez. Quando o catálogo não contém uma combinação, a resposta limita sua conclusão aos quinze itens modelados.
+
+\section{Conclusão}
+A representação das exigências nas arestas permite justificar a inclusão e a exclusão de equipamentos com comparações simples. A separação entre fatos e curadoria torna visível onde entra a preferência dos autores. Como próximos passos, propõe-se avaliar a síntese remota com paráfrases independentes, revisar as associações com jogadores e ampliar o catálogo mantendo a proveniência por relação.
+
+\section*{Referências}
+\noindent Bloodborne Wiki (2026a). \textit{Weapons}. \url{https://www.bloodborne-wiki.com/p/weapons.html}. Acesso em 13 dez. 2026.
+
+\noindent Bloodborne Wiki (2026b). \textit{Firearms}. \url{https://www.bloodborne-wiki.com/p/firearms.html}. Acesso em 13 dez. 2026.
+
+\noindent Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. \textit{Advances in Neural Information Processing Systems}, 33. \url{https://arxiv.org/abs/2005.11401}.
+
+\noindent OpenAI (2026). \textit{Structured model outputs}. \url{https://developers.openai.com/api/docs/guides/structured-outputs/}. Acesso em 13 dez. 2026.
+
+\noindent Souza, D. F. L. de (2026). \textit{Aula 09: GraphRAG --- Recuperação Aumentada por Grafos de Conhecimento}. Notas de aula, Sistemas Baseados em Conhecimento, 2026.2.
+\end{document}

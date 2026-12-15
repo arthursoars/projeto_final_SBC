@@ -1,0 +1,182 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times,booktabs,tikz,graphicx}
+\usefonttheme{professionalfonts}
+\definecolor{page}{HTML}{14171D}
+\definecolor{ink}{HTML}{F5ECE1}
+\definecolor{gold}{HTML}{E7BA7C}
+\definecolor{muted}{HTML}{C2C9D0}
+\definecolor{blue}{HTML}{93CCE5}
+\definecolor{coral}{HTML}{E99687}
+\definecolor{sage}{HTML}{B6D5AD}
+\setbeamercolor{normal text}{fg=ink,bg=page}
+\setbeamercolor{background canvas}{bg=page}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\setbeamertemplate{footline}{\hspace{1cm}\textcolor{muted}{\scriptsize HunterGuide \ \ / \ \ Sistemas Baseados em Conhecimento}\hfill\textcolor{gold}{\scriptsize\insertframenumber}\hspace{1cm}\vspace{.40cm}}
+\newcommand{\head}[2]{\par{\small\color{gold}\textbf{#1}}\par\vspace{.18cm}{\rmfamily\fontsize{23}{26}\selectfont #2\par}\vspace{.3cm}}
+\newcommand{\tagg}[2]{\textbf{\textcolor{#1}{#2}}}
+\newcommand{\roww}[2]{\par\smallskip\noindent\begin{minipage}[t]{.29\linewidth}\tagg{gold}{#1}\end{minipage}\hfill\begin{minipage}[t]{.68\linewidth}#2\end{minipage}\par\vspace{.32cm}}
+\newcommand{\fine}[1]{{\color{muted}\small #1\par}}
+\newcommand{\bigq}[1]{{\rmfamily\fontsize{21}{25}\selectfont\color{ink} #1\par}}
+\hypersetup{pdftitle={HunterGuide: equipamentos e estilos de combate em Bloodborne},pdfauthor={Gabriel Rafá Martins Freire e José Artur Soares Afreu}}
+\begin{document}
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.68\textwidth}
+\tagg{gold}{SBC \quad / \quad PROJETO FINAL \quad / \quad TRILHA B}\par\vspace{.55cm}
+{\rmfamily\fontsize{40}{45}\selectfont HunterGuide\par}
+\vspace{.10cm}
+{\Large Equipamentos e estilos de combate em Bloodborne\par}
+\vspace{.9cm}
+\fine{Gabriel Rafá Martins Freire \quad 20230145310}
+\smallskip
+\fine{José Artur Soares Afreu \quad 20230146550}
+\end{column}
+\begin{column}{.32\textwidth}
+\begin{tikzpicture}[scale=.88]
+\draw[gold!65!page] (0,0) circle (2.29) (0,0) circle (2.0);
+\draw[gold!60!page] (0,2.8)--(1.6,0)--(0,-2.8)--(-1.6,0)--cycle (-2.45,0)--(2.45,0) (0,-2.8)--(0,2.8)
+(-1.33,-1.51)--(1.33,1.51) (-1.33,1.51)--(1.33,-1.51);
+\filldraw[draw=gold,fill=page] (0,1.7)--(.93,0)--(0,-1.7)--(-.93,0)--cycle;
+\fill[gold] (0,1)--(.43,0)--(0,-1)--(-.43,0)--cycle;
+\fill[page] (0,0) circle (.18);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\head{PERGUNTA DO JOGADOR}{O dano arcano exige pontos de Arcano?}
+\bigq{“Quero ataques rápidos e dano arcano. O que posso equipar com este personagem?”}
+\vspace{.55cm}
+{\large\tagg{blue}{Força 10}\quad\tagg{blue}{Perícia 11}\quad\tagg{blue}{Matiz de Sangue 7}\quad\tagg{blue}{Arcano 6}}\par
+\vspace{.65cm}
+O catálogo precisa distinguir uma \tagg{blue}{exigência do item}, um \tagg{coral}{tipo de dano} e uma \tagg{sage}{preferência do jogador}.
+\end{frame}
+
+\begin{frame}
+\head{BASE DE CONHECIMENTO}{O que o catálogo representa}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.3\linewidth}
+{\rmfamily\fontsize{60}{65}\selectfont\color{gold}15\par}
+{\large equipamentos\par}\medskip
+\fine{11 de mão direita\\4 de mão esquerda}
+\end{column}
+\begin{column}{.65\linewidth}
+\tagg{blue}{4 atributos}\par
+Força, Perícia, Matiz de Sangue e Arcano.\par\medskip
+\tagg{coral}{7 tipos de dano}\par
+Físico, contundente, perfuração, sangue, fogo, raio e arcano.\par\medskip
+\tagg{sage}{6 estilos de curadoria}\par
+Rapidez, alcance, impacto, versatilidade, afinidade elemental e distância.
+\end{column}
+\end{columns}
+\vspace{.5cm}
+\fine{Fonte: fichas individuais da Bloodborne Wiki, consultadas em 13/12/2026.}
+\end{frame}
+
+\begin{frame}
+\head{MODELAGEM}{O valor mínimo pertence à relação}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\node[fill=gold,text=page,inner sep=8pt] (a) at (0,.88) {Saw Cleaver};
+\node[fill=gold,text=page,inner sep=8pt] (b) at (0,-.88) {Threaded Cane};
+\node[fill=blue,text=page,inner sep=8pt] (p) at (9,0) {Perícia};
+\draw[->,blue,thick] (a) -- node[fill=page,sloped,above]{\texttt{REQUER\_ATRIBUTO} : 7} (p);
+\draw[->,blue,thick] (b) -- node[fill=page,sloped,below]{\texttt{REQUER\_ATRIBUTO} : 9} (p);
+\end{tikzpicture}
+\end{center}
+Com Perícia 8, o personagem atende ao requisito de Perícia da Saw Cleaver. Para a Threaded Cane, falta um ponto.\par\medskip
+\fine{O sistema também verifica os demais atributos exigidos.}
+\end{frame}
+
+\begin{frame}
+\head{PROVENIÊNCIA}{Quais dados vêm do jogo?}
+\roww{34 requisitos}{\tagg{blue}{Fato:} a Blade of Mercy exige Força 7 e Perícia 11.}
+\roww{30 relações de dano}{\tagg{coral}{Fato:} dano arcano aparece na ficha do item.}
+\roww{32 associações}{\tagg{sage}{Curadoria:} a equipe associa a forma dupla a ataques rápidos pela agilidade da sequência.}
+\medskip
+\fine{Cada uma das 96 relações registra a origem, o endereço da ficha e a data de consulta. As associações de estilo incluem a justificativa.}
+\end{frame}
+
+\begin{frame}
+\head{ARQUITETURA}{Como a pergunta vira uma consulta}
+\roww{1. Interpretação}{A API retorna a intenção e as entidades. O Python confere nomes e valores.}
+\roww{2. Recuperação}{O Cypher percorre relações no Memgraph. O mesmo item precisa satisfazer todos os filtros.}
+\roww{3. Verificação}{O Python confere os mínimos e identifica atributos ausentes.}
+\roww{4. Síntese}{O modelo escolhe evidências do subgrafo. O sistema verifica os vínculos e monta as frases citadas.}
+\fine{A interface identifica o provedor e o modelo. Uma falha da API interrompe a consulta.}
+\end{frame}
+
+\begin{frame}
+\head{DEMONSTRAÇÃO}{Consulta em linguagem natural}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.63\textwidth}
+\includegraphics[width=\linewidth]{interface.png}
+\end{column}
+\begin{column}{.33\textwidth}
+\tagg{gold}{Cruzar filtros}\par\smallskip
+Ataques rápidos e dano arcano.\par\medskip
+\tagg{blue}{Perfil}\par\smallskip
+FOR 10, PER 11, MAT 7, ARC 6.\par\medskip
+\tagg{gold}{Explicação}\par\smallskip
+“Por que esse?”
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\head{RESULTADO DA CONSULTA}{Blade of Mercy atende aos três filtros}
+\centering
+\includegraphics[width=.825\textwidth]{grafo.png}\par
+\smallskip
+{\small \tagg{sage}{E2: estilo rápido}\quad\tagg{coral}{E3: dano arcano}\quad\tagg{blue}{E6 e E7: mínimos atendidos}}
+\end{frame}
+
+\begin{frame}
+\head{VERIFICAÇÃO}{Um ponto de Perícia muda a resposta}
+\bigq{A ficha exige Força 7 e Perícia 11.}\par
+\vspace{.55cm}
+\roww{PER 11}{\tagg{sage}{Atende.} Força $10 \geq 7$ e Perícia $11 \geq 11$.}
+\roww{PER 10}{\tagg{coral}{Não atende.} Força suficiente não compensa Perícia abaixo do mínimo.}
+\roww{PER ausente}{\tagg{blue}{Pedir o valor.} Sem Perícia, não há como garantir a compatibilidade.}
+\fine{Arcano é um tipo de dano nessa ficha. Não existe requisito mínimo de ARC para esse item.}
+\end{frame}
+
+\begin{frame}
+\head{AVALIAÇÃO}{Dez casos de teste com o Memgraph}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.35\textwidth}
+{\rmfamily\fontsize{47}{52}\selectfont\color{gold}10/10\par}
+\medskip
+Casos aprovados com API simulada.
+\end{column}
+\begin{column}{.59\textwidth}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Consultas & Casos\\
+\midrule
+Perfil ou estilo & 4\\
+Combinação de relações & 2\\
+Explicação e comparação & 2\\
+Sem opção e fora de escopo & 2\\
+\bottomrule
+\end{tabular*}
+\end{column}
+\end{columns}
+\vspace{.65cm}
+\fine{Verificamos resultados, mínimos, vínculos e fontes no Memgraph. O placar não mede a qualidade do modelo remoto.}
+\end{frame}
+
+\begin{frame}
+\head{CONCLUSÃO}{A recomendação pode ser conferida}
+\bigq{O jogador consegue distinguir um mínimo exigido pelo jogo de uma preferência definida pela equipe.}
+\vspace{.55cm}
+\roww{Limites atuais}{15 itens do jogo base, um estilo e um dano por consulta. Sem expansão, gemas ou cálculo total de dano.}
+\roww{Próxima avaliação}{Testar paráfrases com a API real e comparar os critérios de estilo com a opinião de jogadores.}
+\fine{Fontes: Bloodborne Wiki, fichas do jogo base e notas da Aula 09 sobre GraphRAG.}
+\end{frame}
+\end{document}

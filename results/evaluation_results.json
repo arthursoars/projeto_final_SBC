@@ -1,0 +1,478 @@
+{
+  "data_utc": "2026-12-14T02:59:03+00:00",
+  "backend": "memgraph",
+  "provedor": "Gemini (simulado com httpx.MockTransport)",
+  "modelo_solicitado": "simulado, sem chamada de rede",
+  "aprovados": 10,
+  "total": 10,
+  "limite": "Critérios estruturais; leia as justificativas para julgar a qualidade textual.",
+  "casos": [
+    {
+      "id": "Q1",
+      "pergunta": "O que posso usar com FOR 12, PER 10, MAT 8, ARC 6?",
+      "criterio": "Verificar todos os mínimos, não apenas a Força.",
+      "esperados": [
+        "axe",
+        "pistol",
+        "cleaver",
+        "spear",
+        "cane",
+        "tonitrus"
+      ],
+      "obtidos": [
+        "axe",
+        "pistol",
+        "cleaver",
+        "spear",
+        "cane",
+        "tonitrus"
+      ],
+      "intencao": "FILTRAR_POR_ATRIBUTOS",
+      "status": "ok",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true,
+        "sintese_api": true
+      },
+      "aprovado": true,
+      "resposta": "Encontrei 6 itens com os mínimos atendidos.\n\nNa ficha: Hunter Axe • FOR 12 ≥ 9 [E6] · PER 10 ≥ 8 [E7]. Mínimos atendidos.  \nCuradoria: Alcance amplo. A forma estendida do machado amplia a cobertura no jogo. [E1]\n\nNa ficha: Hunter Pistol • FOR 12 ≥ 7 [E10] · PER 10 ≥ 9 [E12] · MAT 8 ≥ 5 [E11]. Mínimos atendidos.  \nCuradoria: À distância. Na categoria de mão esquerda, o jogo representa o ataque como projétil. [E8]\n\nTambém atendem aos filtros: Saw Cleaver, Saw Spear, Threaded Cane, Tonitrus.",
+      "geracao": "simulada (teste de contrato)",
+      "modelos": {
+        "interpretacao": "simulado",
+        "sintese": "simulado"
+      },
+      "evidencias": [
+        "E1 (Hunter Axe id=axe) -[ADEQUADO_A criterio=Forma com extensão ou cobertura de área em relação à forma curta.; justificativa=A forma estendida do machado amplia a cobertura no jogo.]-> (Alcance amplo id=alcance) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E2 (Hunter Axe id=axe) -[ADEQUADO_A criterio=Forma com animações de impacto acentuado.; justificativa=Os movimentos da forma longa têm ritmo de impacto.]-> (Impacto pesado id=pesado) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E3 (Hunter Axe id=axe) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A transformação troca a forma curta por uma de maior alcance.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E4 (Hunter Axe id=axe) -[CAUSA_DANO forma=conforme o movimento; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Contundente id=contundente) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E5 (Hunter Axe id=axe) -[CAUSA_DANO forma=conforme o movimento; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E6 (Hunter Axe id=axe) -[REQUER_ATRIBUTO valor_minimo=9]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E7 (Hunter Axe id=axe) -[REQUER_ATRIBUTO valor_minimo=8]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E8 (Hunter Pistol id=pistol) -[ADEQUADO_A criterio=Ataque projetado de mão esquerda no jogo.; justificativa=Na categoria de mão esquerda, o jogo representa o ataque como projétil.]-> (À distância id=distancia) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html | 2026-12-13]",
+        "E9 (Hunter Pistol id=pistol) -[CAUSA_DANO forma=única; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Sangue id=sangue) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html | 2026-12-13]",
+        "E10 (Hunter Pistol id=pistol) -[REQUER_ATRIBUTO valor_minimo=7]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html | 2026-12-13]",
+        "E11 (Hunter Pistol id=pistol) -[REQUER_ATRIBUTO valor_minimo=5]-> (Matiz de Sangue id=MAT) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html | 2026-12-13]",
+        "E12 (Hunter Pistol id=pistol) -[REQUER_ATRIBUTO valor_minimo=9]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunter-pistol.html | 2026-12-13]",
+        "E13 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma curta tem uma sequência ágil de movimentos.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E14 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A forma aberta dá mais alcance que a sequência curta.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E15 (Saw Cleaver id=cleaver) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E16 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=8]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E17 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=7]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E18 (Saw Spear id=spear) -[ADEQUADO_A criterio=Forma com extensão ou cobertura de área em relação à forma curta.; justificativa=A transformação alonga a lança no jogo.]-> (Alcance amplo id=alcance) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E19 (Saw Spear id=spear) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma curta favorece sequências rápidas.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E20 (Saw Spear id=spear) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A forma longa inclui movimentos de perfuração.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E21 (Saw Spear id=spear) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E22 (Saw Spear id=spear) -[CAUSA_DANO forma=transformada; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E23 (Saw Spear id=spear) -[REQUER_ATRIBUTO valor_minimo=7]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E24 (Saw Spear id=spear) -[REQUER_ATRIBUTO valor_minimo=8]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E25 (Threaded Cane id=cane) -[ADEQUADO_A criterio=Forma com extensão ou cobertura de área em relação à forma curta.; justificativa=A forma segmentada cobre uma área mais ampla.]-> (Alcance amplo id=alcance) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E26 (Threaded Cane id=cane) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma de bengala tem animações curtas.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E27 (Threaded Cane id=cane) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A transformação alterna entre uma forma compacta e outra extensa.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E28 (Threaded Cane id=cane) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E29 (Threaded Cane id=cane) -[CAUSA_DANO forma=normal; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E30 (Threaded Cane id=cane) -[REQUER_ATRIBUTO valor_minimo=7]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E31 (Threaded Cane id=cane) -[REQUER_ATRIBUTO valor_minimo=9]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E32 (Tonitrus id=tonitrus) -[ADEQUADO_A criterio=Presença de dano de fogo, raio ou arcano na ficha.; justificativa=O componente de raio faz parte da ficha.]-> (Afinidade elemental id=elemental) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/tonitrus.html | 2026-12-13]",
+        "E33 (Tonitrus id=tonitrus) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Contundente id=contundente) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/tonitrus.html | 2026-12-13]",
+        "E34 (Tonitrus id=tonitrus) -[CAUSA_DANO forma=ambas; condicao=A carga temporária intensifica o componente de raio.]-> (Raio id=raio) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/tonitrus.html | 2026-12-13]",
+        "E35 (Tonitrus id=tonitrus) -[REQUER_ATRIBUTO valor_minimo=12]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/tonitrus.html | 2026-12-13]",
+        "E36 (Tonitrus id=tonitrus) -[REQUER_ATRIBUTO valor_minimo=8]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/tonitrus.html | 2026-12-13]"
+      ]
+    },
+    {
+      "id": "Q2",
+      "pergunta": "Quais armas posso equipar com FOR 8 PER 7 MAT 5 ARC 6?",
+      "criterio": "A igualdade com os dois mínimos deve ser suficiente.",
+      "esperados": [
+        "cleaver"
+      ],
+      "obtidos": [
+        "cleaver"
+      ],
+      "intencao": "FILTRAR_POR_ATRIBUTOS",
+      "status": "ok",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true,
+        "sintese_api": true
+      },
+      "aprovado": true,
+      "resposta": "Encontrei um item com os mínimos atendidos.\n\nNa ficha: Saw Cleaver • FOR 8 ≥ 8 [E4] · PER 7 ≥ 7 [E5]. Mínimos atendidos.  \nCuradoria: Ataques rápidos. A forma curta tem uma sequência ágil de movimentos. [E1]",
+      "geracao": "simulada (teste de contrato)",
+      "modelos": {
+        "interpretacao": "simulado",
+        "sintese": "simulado"
+      },
+      "evidencias": [
+        "E1 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma curta tem uma sequência ágil de movimentos.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E2 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A forma aberta dá mais alcance que a sequência curta.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E3 (Saw Cleaver id=cleaver) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E4 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=8]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E5 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=7]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]"
+      ]
+    },
+    {
+      "id": "Q3",
+      "pergunta": "Quais armas combinam com ataques rápidos?",
+      "criterio": "A associação a ataques rápidos é curadoria, sem verificar perfil.",
+      "esperados": [
+        "cleaver",
+        "spear",
+        "cane",
+        "mercy",
+        "chikage"
+      ],
+      "obtidos": [
+        "mercy",
+        "chikage",
+        "cleaver",
+        "spear",
+        "cane"
+      ],
+      "intencao": "RECOMENDAR_POR_ESTILO",
+      "status": "ok",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true,
+        "sintese_api": true
+      },
+      "aprovado": true,
+      "resposta": "Encontrei 5 itens para Ataques rápidos. Não verifiquei atributos do personagem.\n\nDestaque: Blade of Mercy • FOR ≥ 7 [E6] · PER ≥ 11 [E7].  \nCuradoria: Ataques rápidos. A forma dupla oferece sequências ágeis. [E2]\n\nOutra opção: Chikage • FOR ≥ 10 [E13] · PER ≥ 14 [E15] · MAT ≥ 12 [E14].  \nCuradoria: Ataques rápidos. A forma comum oferece uma sequência ágil. [E8]\n\nTambém atendem aos filtros: Saw Cleaver, Saw Spear, Threaded Cane.",
+      "geracao": "simulada (teste de contrato)",
+      "modelos": {
+        "interpretacao": "simulado",
+        "sintese": "simulado"
+      },
+      "evidencias": [
+        "E1 (Blade of Mercy id=mercy) -[ADEQUADO_A criterio=Presença de dano de fogo, raio ou arcano na ficha.; justificativa=A ficha inclui um componente arcano.]-> (Afinidade elemental id=elemental) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E2 (Blade of Mercy id=mercy) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma dupla oferece sequências ágeis.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E3 (Blade of Mercy id=mercy) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Arcano id=arcano) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E4 (Blade of Mercy id=mercy) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E5 (Blade of Mercy id=mercy) -[CAUSA_DANO forma=conforme o movimento; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E6 (Blade of Mercy id=mercy) -[REQUER_ATRIBUTO valor_minimo=7]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E7 (Blade of Mercy id=mercy) -[REQUER_ATRIBUTO valor_minimo=11]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E8 (Chikage id=chikage) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma comum oferece uma sequência ágil.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/chikage.html | 2026-12-13]",
+        "E9 (Chikage id=chikage) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A transformação altera o tipo de dano predominante.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/chikage.html | 2026-12-13]",
+        "E10 (Chikage id=chikage) -[CAUSA_DANO forma=normal; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/chikage.html | 2026-12-13]",
+        "E11 (Chikage id=chikage) -[CAUSA_DANO forma=conforme o movimento; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/chikage.html | 2026-12-13]",
+        "E12 (Chikage id=chikage) -[CAUSA_DANO forma=transformada; condicao=O modo de sangue consome vida do personagem.]-> (Sangue id=sangue) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/chikage.html | 2026-12-13]",
+        "E13 (Chikage id=chikage) -[REQUER_ATRIBUTO valor_minimo=10]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/chikage.html | 2026-12-13]",
+        "E14 (Chikage id=chikage) -[REQUER_ATRIBUTO valor_minimo=12]-> (Matiz de Sangue id=MAT) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/chikage.html | 2026-12-13]",
+        "E15 (Chikage id=chikage) -[REQUER_ATRIBUTO valor_minimo=14]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/chikage.html | 2026-12-13]",
+        "E16 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma curta tem uma sequência ágil de movimentos.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E17 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A forma aberta dá mais alcance que a sequência curta.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E18 (Saw Cleaver id=cleaver) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E19 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=8]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E20 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=7]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E21 (Saw Spear id=spear) -[ADEQUADO_A criterio=Forma com extensão ou cobertura de área em relação à forma curta.; justificativa=A transformação alonga a lança no jogo.]-> (Alcance amplo id=alcance) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E22 (Saw Spear id=spear) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma curta favorece sequências rápidas.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E23 (Saw Spear id=spear) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A forma longa inclui movimentos de perfuração.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E24 (Saw Spear id=spear) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E25 (Saw Spear id=spear) -[CAUSA_DANO forma=transformada; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E26 (Saw Spear id=spear) -[REQUER_ATRIBUTO valor_minimo=7]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E27 (Saw Spear id=spear) -[REQUER_ATRIBUTO valor_minimo=8]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E28 (Threaded Cane id=cane) -[ADEQUADO_A criterio=Forma com extensão ou cobertura de área em relação à forma curta.; justificativa=A forma segmentada cobre uma área mais ampla.]-> (Alcance amplo id=alcance) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E29 (Threaded Cane id=cane) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma de bengala tem animações curtas.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E30 (Threaded Cane id=cane) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A transformação alterna entre uma forma compacta e outra extensa.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E31 (Threaded Cane id=cane) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E32 (Threaded Cane id=cane) -[CAUSA_DANO forma=normal; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E33 (Threaded Cane id=cane) -[REQUER_ATRIBUTO valor_minimo=7]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E34 (Threaded Cane id=cane) -[REQUER_ATRIBUTO valor_minimo=9]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]"
+      ]
+    },
+    {
+      "id": "Q4",
+      "pergunta": "Quais itens têm estilo de impacto pesado?",
+      "criterio": "Cada resultado deve apresentar uma justificativa de curadoria.",
+      "esperados": [
+        "axe",
+        "hammer",
+        "ludwig",
+        "wheel"
+      ],
+      "obtidos": [
+        "axe",
+        "hammer",
+        "wheel",
+        "ludwig"
+      ],
+      "intencao": "RECOMENDAR_POR_ESTILO",
+      "status": "ok",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true,
+        "sintese_api": true
+      },
+      "aprovado": true,
+      "resposta": "Encontrei 4 itens para Impacto pesado. Não verifiquei atributos do personagem.\n\nDestaque: Hunter Axe • FOR ≥ 9 [E6] · PER ≥ 8 [E7].  \nCuradoria: Impacto pesado. Os movimentos da forma longa têm ritmo de impacto. [E2]\n\nOutra opção: Kirkhammer • FOR ≥ 16 [E13] · PER ≥ 10 [E14].  \nCuradoria: Impacto pesado. O martelo transformado tem animações de impacto. [E8]\n\nTambém atendem aos filtros: Logarius' Wheel, Ludwig's Holy Blade.",
+      "geracao": "simulada (teste de contrato)",
+      "modelos": {
+        "interpretacao": "simulado",
+        "sintese": "simulado"
+      },
+      "evidencias": [
+        "E1 (Hunter Axe id=axe) -[ADEQUADO_A criterio=Forma com extensão ou cobertura de área em relação à forma curta.; justificativa=A forma estendida do machado amplia a cobertura no jogo.]-> (Alcance amplo id=alcance) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E2 (Hunter Axe id=axe) -[ADEQUADO_A criterio=Forma com animações de impacto acentuado.; justificativa=Os movimentos da forma longa têm ritmo de impacto.]-> (Impacto pesado id=pesado) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E3 (Hunter Axe id=axe) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A transformação troca a forma curta por uma de maior alcance.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E4 (Hunter Axe id=axe) -[CAUSA_DANO forma=conforme o movimento; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Contundente id=contundente) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E5 (Hunter Axe id=axe) -[CAUSA_DANO forma=conforme o movimento; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E6 (Hunter Axe id=axe) -[REQUER_ATRIBUTO valor_minimo=9]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E7 (Hunter Axe id=axe) -[REQUER_ATRIBUTO valor_minimo=8]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/hunters-axe.html | 2026-12-13]",
+        "E8 (Kirkhammer id=hammer) -[ADEQUADO_A criterio=Forma com animações de impacto acentuado.; justificativa=O martelo transformado tem animações de impacto.]-> (Impacto pesado id=pesado) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/kirkhammer.html | 2026-12-13]",
+        "E9 (Kirkhammer id=hammer) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A mudança entre espada e martelo altera o ritmo.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/kirkhammer.html | 2026-12-13]",
+        "E10 (Kirkhammer id=hammer) -[CAUSA_DANO forma=transformada; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Contundente id=contundente) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/kirkhammer.html | 2026-12-13]",
+        "E11 (Kirkhammer id=hammer) -[CAUSA_DANO forma=normal; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/kirkhammer.html | 2026-12-13]",
+        "E12 (Kirkhammer id=hammer) -[CAUSA_DANO forma=normal; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/kirkhammer.html | 2026-12-13]",
+        "E13 (Kirkhammer id=hammer) -[REQUER_ATRIBUTO valor_minimo=16]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/kirkhammer.html | 2026-12-13]",
+        "E14 (Kirkhammer id=hammer) -[REQUER_ATRIBUTO valor_minimo=10]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/kirkhammer.html | 2026-12-13]",
+        "E15 (Logarius' Wheel id=wheel) -[ADEQUADO_A criterio=Presença de dano de fogo, raio ou arcano na ficha.; justificativa=O componente arcano aparece na ficha da roda.]-> (Afinidade elemental id=elemental) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html | 2026-12-13]",
+        "E16 (Logarius' Wheel id=wheel) -[ADEQUADO_A criterio=Forma com animações de impacto acentuado.; justificativa=A roda tem animações de grande impacto.]-> (Impacto pesado id=pesado) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html | 2026-12-13]",
+        "E17 (Logarius' Wheel id=wheel) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Arcano id=arcano) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html | 2026-12-13]",
+        "E18 (Logarius' Wheel id=wheel) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Contundente id=contundente) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html | 2026-12-13]",
+        "E19 (Logarius' Wheel id=wheel) -[REQUER_ATRIBUTO valor_minimo=10]-> (Arcano id=ARC) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html | 2026-12-13]",
+        "E20 (Logarius' Wheel id=wheel) -[REQUER_ATRIBUTO valor_minimo=20]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html | 2026-12-13]",
+        "E21 (Logarius' Wheel id=wheel) -[REQUER_ATRIBUTO valor_minimo=12]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/logarius-wheel.html | 2026-12-13]",
+        "E22 (Ludwig's Holy Blade id=ludwig) -[ADEQUADO_A criterio=Forma com extensão ou cobertura de área em relação à forma curta.; justificativa=A forma maior amplia a cobertura dos movimentos.]-> (Alcance amplo id=alcance) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html | 2026-12-13]",
+        "E23 (Ludwig's Holy Blade id=ludwig) -[ADEQUADO_A criterio=Forma com animações de impacto acentuado.; justificativa=A espada maior tem movimentos de impacto.]-> (Impacto pesado id=pesado) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html | 2026-12-13]",
+        "E24 (Ludwig's Holy Blade id=ludwig) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A transformação muda o porte e o ritmo da espada.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html | 2026-12-13]",
+        "E25 (Ludwig's Holy Blade id=ludwig) -[CAUSA_DANO forma=conforme o movimento; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Contundente id=contundente) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html | 2026-12-13]",
+        "E26 (Ludwig's Holy Blade id=ludwig) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html | 2026-12-13]",
+        "E27 (Ludwig's Holy Blade id=ludwig) -[CAUSA_DANO forma=conforme o movimento; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html | 2026-12-13]",
+        "E28 (Ludwig's Holy Blade id=ludwig) -[REQUER_ATRIBUTO valor_minimo=16]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html | 2026-12-13]",
+        "E29 (Ludwig's Holy Blade id=ludwig) -[REQUER_ATRIBUTO valor_minimo=12]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/ludwigs-holy-blade.html | 2026-12-13]"
+      ]
+    },
+    {
+      "id": "Q5",
+      "pergunta": "Quero ataques rápidos e dano arcano com FOR 10 PER 11 MAT 7 ARC 6.",
+      "criterio": "Cruzar estilo e dano com os dois requisitos de Blade of Mercy.",
+      "esperados": [
+        "mercy"
+      ],
+      "obtidos": [
+        "mercy"
+      ],
+      "intencao": "RECOMENDAR_COMBINADO",
+      "status": "ok",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true,
+        "sintese_api": true
+      },
+      "aprovado": true,
+      "resposta": "Encontrei um item para Ataques rápidos e Arcano com os mínimos atendidos.\n\nDestaque: Blade of Mercy • FOR 10 ≥ 7 [E6] · PER 11 ≥ 11 [E7]. Mínimos atendidos.  \nCuradoria: Ataques rápidos. A forma dupla oferece sequências ágeis. [E2]  \nFato do jogo: dano de tipo Arcano (forma: ambas). Depende do movimento no jogo; sem conversão por gemas. [E3]",
+      "geracao": "simulada (teste de contrato)",
+      "modelos": {
+        "interpretacao": "simulado",
+        "sintese": "simulado"
+      },
+      "evidencias": [
+        "E1 (Blade of Mercy id=mercy) -[ADEQUADO_A criterio=Presença de dano de fogo, raio ou arcano na ficha.; justificativa=A ficha inclui um componente arcano.]-> (Afinidade elemental id=elemental) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E2 (Blade of Mercy id=mercy) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma dupla oferece sequências ágeis.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E3 (Blade of Mercy id=mercy) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Arcano id=arcano) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E4 (Blade of Mercy id=mercy) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E5 (Blade of Mercy id=mercy) -[CAUSA_DANO forma=conforme o movimento; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E6 (Blade of Mercy id=mercy) -[REQUER_ATRIBUTO valor_minimo=7]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]",
+        "E7 (Blade of Mercy id=mercy) -[REQUER_ATRIBUTO valor_minimo=11]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/warped-twinblades.html | 2026-12-13]"
+      ]
+    },
+    {
+      "id": "Q6",
+      "pergunta": "Quais itens de alcance amplo e perfuração posso usar com FOR 8 PER 8 MAT 6 ARC 7?",
+      "criterio": "Saw Spear exige FOR 7 e PER 8; Threaded Cane exige PER 9.",
+      "esperados": [
+        "spear"
+      ],
+      "obtidos": [
+        "spear"
+      ],
+      "intencao": "RECOMENDAR_COMBINADO",
+      "status": "ok",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true,
+        "sintese_api": true
+      },
+      "aprovado": true,
+      "resposta": "Encontrei um item para Alcance amplo e Perfuração com os mínimos atendidos.\n\nDestaque: Saw Spear • FOR 8 ≥ 7 [E6] · PER 8 ≥ 8 [E7]. Mínimos atendidos.  \nCuradoria: Alcance amplo. A transformação alonga a lança no jogo. [E1]  \nFato do jogo: dano de tipo Perfuração (forma: transformada). Depende do movimento no jogo; sem conversão por gemas. [E5]",
+      "geracao": "simulada (teste de contrato)",
+      "modelos": {
+        "interpretacao": "simulado",
+        "sintese": "simulado"
+      },
+      "evidencias": [
+        "E1 (Saw Spear id=spear) -[ADEQUADO_A criterio=Forma com extensão ou cobertura de área em relação à forma curta.; justificativa=A transformação alonga a lança no jogo.]-> (Alcance amplo id=alcance) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E2 (Saw Spear id=spear) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma curta favorece sequências rápidas.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E3 (Saw Spear id=spear) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A forma longa inclui movimentos de perfuração.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E4 (Saw Spear id=spear) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E5 (Saw Spear id=spear) -[CAUSA_DANO forma=transformada; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E6 (Saw Spear id=spear) -[REQUER_ATRIBUTO valor_minimo=7]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]",
+        "E7 (Saw Spear id=spear) -[REQUER_ATRIBUTO valor_minimo=8]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-spear.html | 2026-12-13]"
+      ]
+    },
+    {
+      "id": "Q7",
+      "pergunta": "Por que a Saw Cleaver foi recomendada?",
+      "criterio": "A ficha deve ter FOR 8 e PER 7; a sequência ágil é interpretação.",
+      "esperados": [
+        "cleaver"
+      ],
+      "obtidos": [
+        "cleaver"
+      ],
+      "intencao": "EXPLICAR_EQUIPAMENTO",
+      "status": "ok",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true,
+        "sintese_api": true
+      },
+      "aprovado": true,
+      "resposta": "Ficha de Saw Cleaver.\n\nFicha: Saw Cleaver • FOR ≥ 8 [E4] · PER ≥ 7 [E5].  \nCuradoria: Ataques rápidos. A forma curta tem uma sequência ágil de movimentos. [E1]",
+      "geracao": "simulada (teste de contrato)",
+      "modelos": {
+        "interpretacao": "simulado",
+        "sintese": "simulado"
+      },
+      "evidencias": [
+        "E1 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma curta tem uma sequência ágil de movimentos.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E2 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A forma aberta dá mais alcance que a sequência curta.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E3 (Saw Cleaver id=cleaver) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E4 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=8]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E5 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=7]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]"
+      ]
+    },
+    {
+      "id": "Q8",
+      "pergunta": "Compare Saw Cleaver e Threaded Cane.",
+      "criterio": "A segunda exige PER 9, contra 7 da primeira. Ambas têm dano físico.",
+      "esperados": [
+        "cleaver",
+        "cane"
+      ],
+      "obtidos": [
+        "cleaver",
+        "cane"
+      ],
+      "intencao": "COMPARAR_EQUIPAMENTOS",
+      "status": "ok",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true,
+        "sintese_api": true
+      },
+      "aprovado": true,
+      "resposta": "Comparação de Saw Cleaver e Threaded Cane. Tipos de dano em comum: Físico.\n\nFicha: Saw Cleaver • FOR ≥ 8 [E4] · PER ≥ 7 [E5].  \nCuradoria: Ataques rápidos. A forma curta tem uma sequência ágil de movimentos. [E1]\n\nFicha: Threaded Cane • FOR ≥ 7 [E11] · PER ≥ 9 [E12].  \nCuradoria: Alcance amplo. A forma segmentada cobre uma área mais ampla. [E6]",
+      "geracao": "simulada (teste de contrato)",
+      "modelos": {
+        "interpretacao": "simulado",
+        "sintese": "simulado"
+      },
+      "evidencias": [
+        "E1 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma curta tem uma sequência ágil de movimentos.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E2 (Saw Cleaver id=cleaver) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A forma aberta dá mais alcance que a sequência curta.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E3 (Saw Cleaver id=cleaver) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E4 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=8]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E5 (Saw Cleaver id=cleaver) -[REQUER_ATRIBUTO valor_minimo=7]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/saw-cleaver.html | 2026-12-13]",
+        "E6 (Threaded Cane id=cane) -[ADEQUADO_A criterio=Forma com extensão ou cobertura de área em relação à forma curta.; justificativa=A forma segmentada cobre uma área mais ampla.]-> (Alcance amplo id=alcance) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E7 (Threaded Cane id=cane) -[ADEQUADO_A criterio=Forma com sequência curta e ágil no jogo.; justificativa=A forma de bengala tem animações curtas.]-> (Ataques rápidos id=rapido) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E8 (Threaded Cane id=cane) -[ADEQUADO_A criterio=Mudança de forma que modifica o ritmo ou a cobertura.; justificativa=A transformação alterna entre uma forma compacta e outra extensa.]-> (Versatilidade id=versatil) [curadoria | Curadoria HunterGuide | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E9 (Threaded Cane id=cane) -[CAUSA_DANO forma=ambas; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Físico id=fisico) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E10 (Threaded Cane id=cane) -[CAUSA_DANO forma=normal; condicao=Depende do movimento no jogo; sem conversão por gemas.]-> (Perfuração id=perfuracao) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E11 (Threaded Cane id=cane) -[REQUER_ATRIBUTO valor_minimo=7]-> (Força id=FOR) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]",
+        "E12 (Threaded Cane id=cane) -[REQUER_ATRIBUTO valor_minimo=9]-> (Perícia id=PER) [fato_jogo | Bloodborne Wiki | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html | 2026-12-13]"
+      ]
+    },
+    {
+      "id": "Q9",
+      "pergunta": "Há algum item de dano de fogo com FOR 6 PER 6 MAT 6 ARC 6?",
+      "criterio": "Informar a ausência de opção neste catálogo, sem inventar itens.",
+      "esperados": [],
+      "obtidos": [],
+      "intencao": "RECOMENDAR_COMBINADO",
+      "status": "sem_resultado",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true
+      },
+      "aprovado": true,
+      "resposta": "Nenhum item deste catálogo atende à combinação pedida.",
+      "geracao": "sem síntese",
+      "modelos": {
+        "interpretacao": "simulado"
+      },
+      "evidencias": []
+    },
+    {
+      "id": "Q10",
+      "pergunta": "Qual é a melhor gema para a Rakuyo da DLC?",
+      "criterio": "Recusar a expansão e não consultar o banco.",
+      "esperados": [],
+      "obtidos": [],
+      "intencao": "FORA_DE_ESCOPO",
+      "status": "fora_de_escopo",
+      "testes": {
+        "intencao": true,
+        "status": true,
+        "conjunto_exato": true,
+        "minimos": true,
+        "vinculos_e_citacoes": true,
+        "proveniencia": true,
+        "bloqueio": true
+      },
+      "aprovado": true,
+      "resposta": "A expansão fica fora do catálogo. Consulte os equipamentos do jogo base.",
+      "geracao": "sem síntese",
+      "modelos": {},
+      "evidencias": []
+    }
+  ],
+  "api_real": false,
+  "teste": "Memgraph nativo 3.4.0; interpretação e seleção de evidências simuladas. Não mede qualidade dos modelos."
+}
