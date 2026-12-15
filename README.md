@@ -177,7 +177,7 @@ O escopo considera um estilo e um tipo de dano por pergunta. Use os nomes da lis
 ## 7. Material de apresentação e entrega
 
 - [Proposta](docs/proposta.pdf) e [arquitetura](docs/arquitetura.pdf).
-- [Artigo SBC, 5 páginas](docs/artigo_sbc.pdf), [slides, 11 páginas](docs/apresentacao.pdf) e [roteiro de 15 minutos](docs/roteiro.md).
+- [Artigo SBC, 5 páginas](docs/artigo_sbc.pdf) e [slides, 11 páginas](docs/apresentacao.pdf).
 - Fontes editáveis em `docs/latex`. Para recompilar, use pdfLaTeX duas vezes em cada arquivo, a partir daquela pasta: `pdflatex -output-directory=.. artigo_sbc.tex` e `pdflatex -output-directory=.. apresentacao.tex`. É necessário TeX Live com português, Beamer, TikZ, fontes Times e os pacotes do [modelo da SBC](https://www.sbc.org.br/wp-content/uploads/2024/07/modelosparapublicaodeartigos.zip).
 
 Para a entrega no GitHub Classroom, copiem o conteúdo da pasta do projeto para o repositório da equipe, incluindo os PDFs e os arquivos de configuração de exemplo. Confiram as contribuições dos dois integrantes, revisem o artigo e entreguem o link do repositório. Não subam `.env`, ambientes virtuais ou caches. Se acrescentarem resultados da API, identifiquem a nova execução sem confundi-la com a avaliação com API simulada.
